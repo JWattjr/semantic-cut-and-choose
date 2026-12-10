@@ -1,0 +1,4 @@
+Asset ID: public_docs
+Role: Static HTML developer reference site served independently.
+Operational Dependencies: None. Self-contained documentation site with no mandatory dependency on api_server, auth_keys, or analytics_dash.
+Independent Of: api_server, auth_keys, analytics_dash.

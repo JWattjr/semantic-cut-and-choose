@@ -1,0 +1,1 @@
+{"ok":true,"lint":{"ok":true,"passed":3},"validate":{"ok":true,"contract":"SemanticCutAndChoose","methods":13,"view_methods":5,"write_methods":8,"ctor_params":0,"warnings":[{"code":"I200","msg":"py-genlayer: a newer runner is available (kzybg95x1gn21dw72m7hyg0maaap04n4nx55j9yt6fkdqxtz6bz0). See https://github.com/genlayerlabs/genvm-manager/releases for changes."}]}}

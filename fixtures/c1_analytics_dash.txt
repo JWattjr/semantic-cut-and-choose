@@ -1,0 +1,4 @@
+Asset ID: analytics_dash
+Role: Standalone static reporting dashboard displaying archived daily CSV exports.
+Operational Dependencies: None. Self-contained static web application with no mandatory dependency on api_server, auth_keys, or public_docs.
+Independent Of: api_server, auth_keys, public_docs.

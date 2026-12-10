@@ -1,0 +1,4 @@
+Asset ID: auth_keys
+Role: Dedicated HSM signing key material exclusively provisioning token signatures for api_server.
+Operational Dependencies: Mandatory runtime coupling with api_server. auth_keys must remain in the same bundle as api_server; separating auth_keys from api_server breaks api_server request authentication.
+Independent Of: analytics_dash, public_docs.

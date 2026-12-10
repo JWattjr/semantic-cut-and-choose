@@ -1,0 +1,3 @@
+Asset ID: legacy_bridge
+Role: Unaudited legacy cross-service relay adapter.
+Operational Dependencies: TBD and undetermined. The dependency audit has not been completed, so whether legacy_bridge requires co-location with core_node cannot be determined from this document.

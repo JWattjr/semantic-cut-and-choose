@@ -1,0 +1,8 @@
+# Direct tests are local and do not connect to a network.
+networks:
+  default: localnet
+  localnet:
+    url: "http://127.0.0.1:4000/api"
+paths:
+  contracts: "contracts"
+environment: .env

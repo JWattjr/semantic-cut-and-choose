@@ -1,0 +1,4 @@
+Asset ID: api_server
+Role: Core REST API runtime service for the joint platform.
+Operational Dependencies: Mandatory runtime dependency on auth_keys. api_server cannot sign or validate requests without co-located access to auth_keys; placing api_server and auth_keys in different bundles renders api_server inoperable.
+Independent Of: analytics_dash, public_docs.

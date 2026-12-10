@@ -1,0 +1,24 @@
+============================= test session starts =============================
+platform win32 -- Python 3.14.2, pytest-9.1.1, pluggy-1.7.0 -- C:\Users\User\Desktop\Genlayer apps\intelligent-contracts-v2\evidence-retraction-registry\.venv\Scripts\python.exe
+rootdir: C:\Users\User\Desktop\IC phase 2\semantic-cut-and-choose
+configfile: pytest.ini
+testpaths: tests
+plugins: genlayer-test-0.30.0rc2
+collecting ... collected 14 items
+
+tests/test_cut_and_choose.py::test_poisoned_cut_slashed_then_clean_cut_settled_with_disjoint_ownership PASSED [  7%]
+tests/test_cut_and_choose.py::test_double_violation_closes_failed_slashed PASSED [ 14%]
+tests/test_cut_and_choose.py::test_unclear_fails_closed_without_slash_and_blocks_choice PASSED [ 21%]
+tests/test_cut_and_choose.py::test_anti_stalling_default_assign_after_choose_deadline PASSED [ 28%]
+tests/test_cut_and_choose.py::test_adversarial_leader_forged_fields_rejected_by_validator PASSED [ 35%]
+tests/test_cut_and_choose.py::test_evidence_failures_force_unclear_fail_closed[non_200-override0-HTTP_NON_200] PASSED [ 42%]
+tests/test_cut_and_choose.py::test_evidence_failures_force_unclear_fail_closed[empty-override1-EMPTY_BODY] PASSED [ 50%]
+tests/test_cut_and_choose.py::test_evidence_failures_force_unclear_fail_closed[whitespace-override2-WHITESPACE_ONLY] PASSED [ 57%]
+tests/test_cut_and_choose.py::test_evidence_failures_force_unclear_fail_closed[oversized-override3-OVERSIZED] PASSED [ 64%]
+tests/test_cut_and_choose.py::test_evidence_failures_force_unclear_fail_closed[invalid_utf8-override4-INVALID_UTF8] PASSED [ 71%]
+tests/test_cut_and_choose.py::test_evidence_failures_force_unclear_fail_closed[digest_mismatch-override5-DIGEST_MISMATCH] PASSED [ 78%]
+tests/test_cut_and_choose.py::test_malformed_llm_outputs_rejected_without_state_change PASSED [ 85%]
+tests/test_cut_and_choose.py::test_role_and_partition_guards PASSED      [ 92%]
+tests/test_cut_and_choose.py::test_chooser_picks_bundle_b_and_unconfirmed_case_expires PASSED [100%]
+
+============================= 14 passed in 2.66s ==============================
