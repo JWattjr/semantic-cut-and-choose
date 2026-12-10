@@ -2,9 +2,9 @@
 
 > Draft only — not submitted to the Portal. Leave final Portal submission for manual review.
 
-## Portal Note (976 characters — under 1,000-char limit)
+## Portal Note (977 characters — under 1,000-char limit)
 
-Two-party Cut-and-Choose dissolution for indivisible assets with digest-bound mutual admission, reusable active slots, semantic non-severance auditing, and O(1) accounting. Chooser pre-approval of the exact estate digest prevents unilateral slot consumption; global, per-address, and duration caps govern slots, which reclaim on termination while preserving history and delayed withdrawals. Validators fetch SHA-256-pinned HTTPS specs and verify non-severance with exact canonical consensus and cross-bundle severed_assets checks. Live on StudioNet (0x72cC437c...bBF1, cap 2, per-addr 1): blocked unilateral open, per-address cap, and full capacity; poisoned split slashed 25 units; clean split settled ownership; UNCLEAR blocked choice before permissionless expiry freed the slot; Pair 3 recovered the slot via default_assign; all 200 units withdrew (9 expected failures). Synthetic units only; choice gives first pick and timeout gives liveness, not universal envy-freeness.
+Two-party Cut-and-Choose dissolution for indivisible assets with digest-bound mutual admission, reusable active slots, semantic non-severance auditing, and O(1) accounting. Chooser pre-approval of the exact estate digest prevents unilateral slot consumption; global, per-address, and duration caps govern slots, which reclaim on termination while preserving history and delayed withdrawals. Validators fetch SHA-256-pinned HTTPS specs and verify non-severance with exact canonical consensus and cross-bundle severed_assets checks. Live on StudioNet (0x72cC437c...bBF1, cap 2, per-addr 1): blocked unilateral open, per-address cap, and full capacity; poisoned split slashed 25 units; clean split settled ownership; UNCLEAR blocked choice before permissionless expiry freed the slot; Pair 3 reused the slot and settled by timeout; all 200 units withdrew (9 expected failures). Synthetic units only; choice gives first pick and timeout gives liveness, not universal envy-freeness.
 
 ## Evidence List
 
