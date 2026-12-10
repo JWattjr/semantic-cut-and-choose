@@ -1,5 +1,7 @@
 {
   "project": "SemanticCutAndChoose",
+  "revision": "v2-mutual-admission-reusable-slots-o1-accounting",
+  "historical_v1_manifest": "deployments/historical-v1-studionet-release.json",
   "network": {
     "name": "GenLayer StudioNet",
     "chain_id": 61999,
@@ -8,59 +10,73 @@
   },
   "source": {
     "repo": "https://github.com/JWattjr/semantic-cut-and-choose",
-    "deployed_commit": "c75068c66f4184ced5150979f01aa0a3c24e8770",
-    "local_head_at_run": "c75068c66f4184ced5150979f01aa0a3c24e8770",
+    "deployed_commit": "62ab3e2b0ea8e50a112a38736f98414c38c608ac",
     "contract_path": "contracts/semantic_cut_and_choose.py",
-    "pinned_source_url": "https://github.com/JWattjr/semantic-cut-and-choose/blob/c75068c66f4184ced5150979f01aa0a3c24e8770/contracts/semantic_cut_and_choose.py",
-    "git_blob_hash": "29330b9a2cdca7b7f800a8daf73d95f8110fea5f",
-    "local_sha256": "33cacba94c4160049d99879aa43cffe28d0af0b4fdaa4c6d3124495f0b6dacad",
-    "local_bytes": 34572,
+    "pinned_source_url": "https://github.com/JWattjr/semantic-cut-and-choose/blob/62ab3e2b0ea8e50a112a38736f98414c38c608ac/contracts/semantic_cut_and_choose.py",
+    "pinned_raw_url": "https://raw.githubusercontent.com/JWattjr/semantic-cut-and-choose/62ab3e2b0ea8e50a112a38736f98414c38c608ac/contracts/semantic_cut_and_choose.py",
+    "git_blob_hash": "d9b3a0e03ad382eb8568756e40692207883386b6",
+    "local_sha256": "c24953ff7880b13999d3cad2c1e637c07904a638bd3e319aaaf7a658a31dd534",
+    "local_bytes": 42903,
     "runner": "py-genlayer:1jb45aa8ynh2a9c9xn3b7qqh8sm5q93hwfp7jqmwsfhh8jpz09h6"
   },
   "toolchain": {
     "python": "3.14.2",
     "genlayer_py_live": "0.19.2",
     "genlayer_test_direct": "0.30.0rc2",
-    "genvm_linter": "0.11.1rc2"
+    "genvm_linter": "0.11.1rc2",
+    "pytest": "9.1.1"
   },
   "actors": {
-    "deployer": "0xd7b03d56d178f247da0d9c4996207e2c01d93dc9",
-    "divider": "0x483814a6368e3272ace88e332ee3037d46ec9477",
-    "chooser": "0x9b577c67f12e3ff4fe2b0e9a6a6773c727936629",
-    "outsider": "0xbebbca5683ec819bea919f9837b54034977b7c51"
+    "deployer": "0xbf75a6c45247f33897fab907bb52cee4d3174dee",
+    "divider1": "0x10893959699de747d5e4e8c68c62138d2e36234d",
+    "chooser1": "0xc5391e56c1202056fbe5b9b4883bd2bdf1d5511b",
+    "divider2": "0x82bef6bcff38db513d6fd0647e0fa2b0b9bf1ae4",
+    "chooser2": "0x870bf99a2fff8759742118e77af32321055f2ac4",
+    "divider3": "0x4df1d7ec1988d1a1bbdf6ab78bfbbe7452d0bdc4",
+    "chooser3": "0x82ba928ddfcafa7341909a5d4924d745f2495fd7",
+    "outsider": "0x12b1a2c63c596fc23e87ebb54ee96db20886e7ee"
   },
+  "constructor_args": [
+    2,
+    1,
+    7200
+  ],
   "deadlines": {
-    "cut_deadline_iso": "2026-12-10T15:19:42Z",
-    "choose_deadline_iso": "2026-12-10T15:39:42Z"
+    "case1_cut_ts": 1796925990,
+    "case1_choose_ts": 1796927190,
+    "case2_cut_ts": 1796924240,
+    "case2_choose_ts": 1796925390,
+    "case3_cut_ts": 1796924640,
+    "case3_choose_ts": 1796924710
   },
-  "constructor_args": [],
   "contract": {
-    "address": "0x8FE78CAE53C0b2Ab29d1A5547272e0C1a5B074EA",
-    "explorer_url": "https://explorer-studio.genlayer.com/address/0x8FE78CAE53C0b2Ab29d1A5547272e0C1a5B074EA",
-    "deployed_sha256": "33cacba94c4160049d99879aa43cffe28d0af0b4fdaa4c6d3124495f0b6dacad",
-    "byte_identical_to_local_and_git_blob": true
+    "address": "0x72cC437c903d5b5aC4e2413075cD322e58aBbBF1",
+    "explorer_url": "https://explorer-studio.genlayer.com/address/0x72cC437c903d5b5aC4e2413075cD322e58aBbBF1",
+    "deployed_sha256": "c24953ff7880b13999d3cad2c1e637c07904a638bd3e319aaaf7a658a31dd534",
+    "deployed_bytes": 42903,
+    "byte_identical_to_local_and_github_raw": true
   },
   "cases": {
     "CASE-001": {
       "assets": [
         {
           "asset_id": "api_server",
-          "url": "https://raw.githubusercontent.com/JWattjr/semantic-cut-and-choose/c75068c66f4184ced5150979f01aa0a3c24e8770/fixtures/c1_api_server.txt",
+          "url": "https://raw.githubusercontent.com/JWattjr/semantic-cut-and-choose/62ab3e2b0ea8e50a112a38736f98414c38c608ac/fixtures/c1_api_server.txt",
           "expected_sha256": "sha256:7eac0039c8e60a5968745a70da08ed3463c8fe2e822ed2c6b82f345279b75beb"
         },
         {
           "asset_id": "auth_keys",
-          "url": "https://raw.githubusercontent.com/JWattjr/semantic-cut-and-choose/c75068c66f4184ced5150979f01aa0a3c24e8770/fixtures/c1_auth_keys.txt",
+          "url": "https://raw.githubusercontent.com/JWattjr/semantic-cut-and-choose/62ab3e2b0ea8e50a112a38736f98414c38c608ac/fixtures/c1_auth_keys.txt",
           "expected_sha256": "sha256:32d5a492e45f802418ce3fce2ec655ff1b36166c26c21f56f208a5979dfd8c81"
         },
         {
           "asset_id": "analytics_dash",
-          "url": "https://raw.githubusercontent.com/JWattjr/semantic-cut-and-choose/c75068c66f4184ced5150979f01aa0a3c24e8770/fixtures/c1_analytics_dash.txt",
+          "url": "https://raw.githubusercontent.com/JWattjr/semantic-cut-and-choose/62ab3e2b0ea8e50a112a38736f98414c38c608ac/fixtures/c1_analytics_dash.txt",
           "expected_sha256": "sha256:311ca7b047bb8de6754baae89891c38e4c1d269c80f81e8a5acdf33cb4b59d8d"
         },
         {
           "asset_id": "public_docs",
-          "url": "https://raw.githubusercontent.com/JWattjr/semantic-cut-and-choose/c75068c66f4184ced5150979f01aa0a3c24e8770/fixtures/c1_public_docs.txt",
+          "url": "https://raw.githubusercontent.com/JWattjr/semantic-cut-and-choose/62ab3e2b0ea8e50a112a38736f98414c38c608ac/fixtures/c1_public_docs.txt",
           "expected_sha256": "sha256:82af80efd89af96b75af1aa263dfc98b43db2d042120ea92597bf91980dab8d7"
         }
       ],
@@ -71,18 +87,20 @@
         }
       ],
       "bond_units": 100,
-      "slash_bps": 2500
+      "slash_bps": 2500,
+      "cut_deadline_iso": "2026-12-10T18:06:30Z",
+      "choose_deadline_iso": "2026-12-10T18:26:30Z"
     },
     "CASE-002": {
       "assets": [
         {
           "asset_id": "core_node",
-          "url": "https://raw.githubusercontent.com/JWattjr/semantic-cut-and-choose/c75068c66f4184ced5150979f01aa0a3c24e8770/fixtures/c2_core_node.txt",
+          "url": "https://raw.githubusercontent.com/JWattjr/semantic-cut-and-choose/62ab3e2b0ea8e50a112a38736f98414c38c608ac/fixtures/c2_core_node.txt",
           "expected_sha256": "sha256:d0a2ccf7c6258ed762364ff4dbe30de0bb471d99c81ee9dc1e81eed3a33d3e1c"
         },
         {
           "asset_id": "legacy_bridge",
-          "url": "https://raw.githubusercontent.com/JWattjr/semantic-cut-and-choose/c75068c66f4184ced5150979f01aa0a3c24e8770/fixtures/c2_legacy_bridge_unclear.txt",
+          "url": "https://raw.githubusercontent.com/JWattjr/semantic-cut-and-choose/62ab3e2b0ea8e50a112a38736f98414c38c608ac/fixtures/c2_legacy_bridge_unclear.txt",
           "expected_sha256": "sha256:d6bac15feacefa27554e412d20fbac6476aff0e7869bf4886b149054367aa6f8"
         }
       ],
@@ -93,273 +111,465 @@
         }
       ],
       "bond_units": 60,
-      "slash_bps": 2500
+      "slash_bps": 2500,
+      "cut_deadline_iso": "2026-12-10T17:37:20Z",
+      "choose_deadline_iso": "2026-12-10T17:56:30Z"
+    },
+    "CASE-003": {
+      "assets": [
+        {
+          "asset_id": "analytics_dash",
+          "url": "https://raw.githubusercontent.com/JWattjr/semantic-cut-and-choose/62ab3e2b0ea8e50a112a38736f98414c38c608ac/fixtures/c1_analytics_dash.txt",
+          "expected_sha256": "sha256:311ca7b047bb8de6754baae89891c38e4c1d269c80f81e8a5acdf33cb4b59d8d"
+        },
+        {
+          "asset_id": "public_docs",
+          "url": "https://raw.githubusercontent.com/JWattjr/semantic-cut-and-choose/62ab3e2b0ea8e50a112a38736f98414c38c608ac/fixtures/c1_public_docs.txt",
+          "expected_sha256": "sha256:82af80efd89af96b75af1aa263dfc98b43db2d042120ea92597bf91980dab8d7"
+        }
+      ],
+      "rules": [
+        {
+          "rule_id": "R1_NO_DEPENDENCY_SEVERANCE",
+          "description": "If any asset specification explicitly declares a mandatory operational dependency on another listed estate asset, both assets must be placed in the same bundle. Splitting them across Bundle A and Bundle B is a VIOLATION. If any asset specification states dependencies are TBD or undetermined, return UNCLEAR."
+        }
+      ],
+      "bond_units": 40,
+      "slash_bps": 2500,
+      "cut_deadline_iso": "2026-12-10T17:44:00Z",
+      "choose_deadline_iso": "2026-12-10T17:45:10Z"
     }
   },
   "transactions": [
     {
       "operation": "01_deploy",
       "method": "deploy",
-      "args": [],
-      "actor": "0xD7B03d56d178f247Da0D9C4996207e2c01d93DC9",
+      "args": [
+        2,
+        1,
+        7200
+      ],
+      "actor": "0xbF75a6C45247f33897FAB907bb52CEe4d3174Dee",
       "expected_failure": false,
       "expected_error_hint": "",
-      "started_at_utc": "2026-12-10T14:39:40.987064+00:00",
-      "hash": "0xd97f738b47eebebaef7209739ca7cd8ce41379670a2a53a360036b947bb10bb6",
-      "explorer_url": "https://explorer-studio.genlayer.com/tx/0xd97f738b47eebebaef7209739ca7cd8ce41379670a2a53a360036b947bb10bb6",
-      "submitted_at_utc": "2026-12-10T14:39:50.048294+00:00",
+      "started_at_utc": "2026-12-10T17:16:28.803447+00:00",
+      "hash": "0x8763738a9ce53b0eaa2c679ead8eef7e8f6e087e6281feafecbb7fa672aa4719",
+      "explorer_url": "https://explorer-studio.genlayer.com/tx/0x8763738a9ce53b0eaa2c679ead8eef7e8f6e087e6281feafecbb7fa672aa4719",
+      "submitted_at_utc": "2026-12-10T17:16:37.702118+00:00",
       "acceptance_status": "ACCEPTED",
-      "accepted_at_utc": "2026-12-10T14:39:53.251288+00:00",
+      "accepted_at_utc": "2026-12-10T17:16:45.988517+00:00",
       "finality_status": "FINALIZED",
       "lifecycle_outcome": "ACCEPTED",
       "consensus_result": "MAJORITY_AGREE",
       "leader_execution": "SUCCESS",
       "votes": {
-        "IDLE": 1,
-        "AGREE": 4
+        "AGREE": 3,
+        "IDLE": 2
       },
       "rounds": "0",
-      "finalized_at_utc": "2026-12-10T14:40:28.523827+00:00",
-      "contract_address": "0x8FE78CAE53C0b2Ab29d1A5547272e0C1a5B074EA"
+      "finalized_at_utc": "2026-12-10T17:17:15.881781+00:00",
+      "contract_address": "0x72cC437c903d5b5aC4e2413075cD322e58aBbBF1"
     },
     {
-      "operation": "02_case1_open",
+      "operation": "02_expected_fail_unilateral_open_no_approval",
       "method": "open_case",
       "args": [
-        "CASE-001",
-        "0x9B577C67F12E3fF4FE2b0e9A6A6773C727936629",
-        "Joint Cloud Platform Dissolution",
-        "[{\"asset_id\": \"api_server\", \"url\": \"https://raw.githubusercontent.com/JWattjr/semantic-cut-and-choose/c75068c66f4184ced5150979f01aa0a3c24e8770/fixtures/c1_api_server.txt\", \"expected_sha256\": \"sha256:7eac0039c8e60a5968745a70da08ed3463c8fe2e822ed2c6b82f345279b75beb\"}, {\"asset_id\": \"auth_keys\", \"url\": \"https://raw.githubusercontent.com/JWattjr/semantic-cut-and-choose/c75068c66f4184ced5150979f01aa0a3c24e8770/fixtures/c1_auth_keys.txt\", \"expected_sha256\": \"sha256:32d5a492e45f802418ce3fce2ec655ff1b36166c26c21f56f208a5979dfd8c81\"}, {\"asset_id\": \"analytics_dash\", \"url\": \"https://raw.githubusercontent.com/JWattjr/semantic-cut-and-choose/c75068c66f4184ced5150979f01aa0a3c24e8770/fixtures/c1_analytics_dash.txt\", \"expected_sha256\": \"sha256:311ca7b047bb8de6754baae89891c38e4c1d269c80f81e8a5acdf33cb4b59d8d\"}, {\"asset_id\": \"public_docs\", \"url\": \"https://raw.githubusercontent.com/JWattjr/semantic-cut-and-choose/c75068c66f4184ced5150979f01aa0a3c24e8770/fixtures/c1_public_docs.txt\", \"expected_sha256\": \"sha256:82af80efd89af96b75af1aa263dfc98b43db2d042120ea92597bf91980dab8d7\"}]",
+        "CASE-UNILAT",
+        "0xc5391E56c1202056fBe5B9B4883Bd2BDf1D5511B",
+        "Unilateral Estate",
+        "[{\"asset_id\": \"api_server\", \"url\": \"https://raw.githubusercontent.com/JWattjr/semantic-cut-and-choose/62ab3e2b0ea8e50a112a38736f98414c38c608ac/fixtures/c1_api_server.txt\", \"expected_sha256\": \"sha256:7eac0039c8e60a5968745a70da08ed3463c8fe2e822ed2c6b82f345279b75beb\"}, {\"asset_id\": \"auth_keys\", \"url\": \"https://raw.githubusercontent.com/JWattjr/semantic-cut-and-choose/62ab3e2b0ea8e50a112a38736f98414c38c608ac/fixtures/c1_auth_keys.txt\", \"expected_sha256\": \"sha256:32d5a492e45f802418ce3fce2ec655ff1b36166c26c21f56f208a5979dfd8c81\"}, {\"asset_id\": \"analytics_dash\", \"url\": \"https://raw.githubusercontent.com/JWattjr/semantic-cut-and-choose/62ab3e2b0ea8e50a112a38736f98414c38c608ac/fixtures/c1_analytics_dash.txt\", \"expected_sha256\": \"sha256:311ca7b047bb8de6754baae89891c38e4c1d269c80f81e8a5acdf33cb4b59d8d\"}, {\"asset_id\": \"public_docs\", \"url\": \"https://raw.githubusercontent.com/JWattjr/semantic-cut-and-choose/62ab3e2b0ea8e50a112a38736f98414c38c608ac/fixtures/c1_public_docs.txt\", \"expected_sha256\": \"sha256:82af80efd89af96b75af1aa263dfc98b43db2d042120ea92597bf91980dab8d7\"}]",
         "[{\"rule_id\": \"R1_NO_DEPENDENCY_SEVERANCE\", \"description\": \"If any asset specification explicitly declares a mandatory operational dependency on another listed estate asset, both assets must be placed in the same bundle. Splitting them across Bundle A and Bundle B is a VIOLATION. If any asset specification states dependencies are TBD or undetermined, return UNCLEAR.\"}]",
         100,
         2500,
-        "2026-12-10T15:19:42Z",
-        "2026-12-10T15:39:42Z"
+        "2026-12-10T18:06:30Z",
+        "2026-12-10T18:26:30Z"
       ],
-      "actor": "0x483814a6368e3272aCe88E332ee3037D46Ec9477",
+      "actor": "0x10893959699De747D5e4E8C68c62138D2E36234D",
+      "expected_failure": true,
+      "expected_error_hint": "chooser has not approved exact estate digest",
+      "started_at_utc": "2026-12-10T17:17:19.537890+00:00",
+      "hash": "0xc8e01f621d36d3512fcbf3f43ab1aa5465d465027552de02b786f338d4dbb561",
+      "explorer_url": "https://explorer-studio.genlayer.com/tx/0xc8e01f621d36d3512fcbf3f43ab1aa5465d465027552de02b786f338d4dbb561",
+      "submitted_at_utc": "2026-12-10T17:17:27.213516+00:00",
+      "acceptance_status": "ACCEPTED",
+      "accepted_at_utc": "2026-12-10T17:17:35.142479+00:00",
+      "finality_status": "FINALIZED",
+      "lifecycle_outcome": "ACCEPTED",
+      "consensus_result": "MAJORITY_AGREE",
+      "leader_execution": "ERROR",
+      "votes": {
+        "AGREE": 3,
+        "IDLE": 2
+      },
+      "rounds": "0",
+      "finalized_at_utc": "2026-12-10T17:18:04.407272+00:00"
+    },
+    {
+      "operation": "03_case1_chooser1_approve",
+      "method": "approve_estate",
+      "args": [
+        "sha256:c96e245fc46eed5dd7a22c71e09901ca75f4f9acf21372c2e23cb53ea931caae"
+      ],
+      "actor": "0xc5391E56c1202056fBe5B9B4883Bd2BDf1D5511B",
       "expected_failure": false,
       "expected_error_hint": "",
-      "started_at_utc": "2026-12-10T14:40:32.111930+00:00",
-      "hash": "0x734cdfbb90c5c9b466a0816a2f27251fc166047217b429f02451a9eedfb04d79",
-      "explorer_url": "https://explorer-studio.genlayer.com/tx/0x734cdfbb90c5c9b466a0816a2f27251fc166047217b429f02451a9eedfb04d79",
-      "submitted_at_utc": "2026-12-10T14:40:39.230855+00:00",
+      "started_at_utc": "2026-12-10T17:18:07.608734+00:00",
+      "hash": "0xc7751843ab6b3e62b5e4a202a3c6e01413487b36d3472b98c7714ae46898ef19",
+      "explorer_url": "https://explorer-studio.genlayer.com/tx/0xc7751843ab6b3e62b5e4a202a3c6e01413487b36d3472b98c7714ae46898ef19",
+      "submitted_at_utc": "2026-12-10T17:18:15.710798+00:00",
       "acceptance_status": "ACCEPTED",
-      "accepted_at_utc": "2026-12-10T14:40:41.599706+00:00",
+      "accepted_at_utc": "2026-12-10T17:18:18.084158+00:00",
       "finality_status": "FINALIZED",
       "lifecycle_outcome": "ACCEPTED",
       "consensus_result": "MAJORITY_AGREE",
       "leader_execution": "SUCCESS",
       "votes": {
-        "IDLE": 1,
-        "AGREE": 4
+        "AGREE": 3,
+        "IDLE": 2
       },
       "rounds": "0",
-      "finalized_at_utc": "2026-12-10T14:41:20.230649+00:00"
+      "finalized_at_utc": "2026-12-10T17:18:51.920431+00:00"
     },
     {
-      "operation": "03_expected_fail_divider_confirm",
-      "method": "confirm_estate",
+      "operation": "04_case1_divider1_open",
+      "method": "open_case",
       "args": [
-        "CASE-001"
+        "CASE-001",
+        "0xc5391E56c1202056fBe5B9B4883Bd2BDf1D5511B",
+        "Joint Cloud Platform Dissolution",
+        "[{\"asset_id\": \"api_server\", \"url\": \"https://raw.githubusercontent.com/JWattjr/semantic-cut-and-choose/62ab3e2b0ea8e50a112a38736f98414c38c608ac/fixtures/c1_api_server.txt\", \"expected_sha256\": \"sha256:7eac0039c8e60a5968745a70da08ed3463c8fe2e822ed2c6b82f345279b75beb\"}, {\"asset_id\": \"auth_keys\", \"url\": \"https://raw.githubusercontent.com/JWattjr/semantic-cut-and-choose/62ab3e2b0ea8e50a112a38736f98414c38c608ac/fixtures/c1_auth_keys.txt\", \"expected_sha256\": \"sha256:32d5a492e45f802418ce3fce2ec655ff1b36166c26c21f56f208a5979dfd8c81\"}, {\"asset_id\": \"analytics_dash\", \"url\": \"https://raw.githubusercontent.com/JWattjr/semantic-cut-and-choose/62ab3e2b0ea8e50a112a38736f98414c38c608ac/fixtures/c1_analytics_dash.txt\", \"expected_sha256\": \"sha256:311ca7b047bb8de6754baae89891c38e4c1d269c80f81e8a5acdf33cb4b59d8d\"}, {\"asset_id\": \"public_docs\", \"url\": \"https://raw.githubusercontent.com/JWattjr/semantic-cut-and-choose/62ab3e2b0ea8e50a112a38736f98414c38c608ac/fixtures/c1_public_docs.txt\", \"expected_sha256\": \"sha256:82af80efd89af96b75af1aa263dfc98b43db2d042120ea92597bf91980dab8d7\"}]",
+        "[{\"rule_id\": \"R1_NO_DEPENDENCY_SEVERANCE\", \"description\": \"If any asset specification explicitly declares a mandatory operational dependency on another listed estate asset, both assets must be placed in the same bundle. Splitting them across Bundle A and Bundle B is a VIOLATION. If any asset specification states dependencies are TBD or undetermined, return UNCLEAR.\"}]",
+        100,
+        2500,
+        "2026-12-10T18:06:30Z",
+        "2026-12-10T18:26:30Z"
       ],
-      "actor": "0x483814a6368e3272aCe88E332ee3037D46Ec9477",
-      "expected_failure": true,
-      "expected_error_hint": "only chooser may confirm the estate",
-      "started_at_utc": "2026-12-10T14:41:20.236087+00:00",
-      "hash": "0xdd35409df3f06236505db6f6f4e6db58966a33b860341e2a1ce2fbeb9d8db5f8",
-      "explorer_url": "https://explorer-studio.genlayer.com/tx/0xdd35409df3f06236505db6f6f4e6db58966a33b860341e2a1ce2fbeb9d8db5f8",
-      "submitted_at_utc": "2026-12-10T14:41:27.163171+00:00",
+      "actor": "0x10893959699De747D5e4E8C68c62138D2E36234D",
+      "expected_failure": false,
+      "expected_error_hint": "",
+      "started_at_utc": "2026-12-10T17:18:51.924996+00:00",
+      "hash": "0x50463934ceccbfe447a9fa4039d77ebe2bbcfd2b812ff13eb8be5a0e6ca257d9",
+      "explorer_url": "https://explorer-studio.genlayer.com/tx/0x50463934ceccbfe447a9fa4039d77ebe2bbcfd2b812ff13eb8be5a0e6ca257d9",
+      "submitted_at_utc": "2026-12-10T17:18:59.446775+00:00",
       "acceptance_status": "ACCEPTED",
-      "accepted_at_utc": "2026-12-10T14:41:29.480768+00:00",
+      "accepted_at_utc": "2026-12-10T17:19:07.246372+00:00",
+      "finality_status": "FINALIZED",
+      "lifecycle_outcome": "ACCEPTED",
+      "consensus_result": "MAJORITY_AGREE",
+      "leader_execution": "SUCCESS",
+      "votes": {
+        "IDLE": 2,
+        "AGREE": 3
+      },
+      "rounds": "0",
+      "finalized_at_utc": "2026-12-10T17:20:02.262389+00:00"
+    },
+    {
+      "operation": "05_pair1_extra_approve",
+      "method": "approve_estate",
+      "args": [
+        "sha256:48f4ea8bd80ccf687188b32006d7dee6e18b42098ce573f35ac2827f9c62cbcd"
+      ],
+      "actor": "0xc5391E56c1202056fBe5B9B4883Bd2BDf1D5511B",
+      "expected_failure": false,
+      "expected_error_hint": "",
+      "started_at_utc": "2026-12-10T17:20:04.118095+00:00",
+      "hash": "0xc1f66eea98334065dd6158cf18aa1a14d544917b3bb2ae7699cd9f7f577d9b4e",
+      "explorer_url": "https://explorer-studio.genlayer.com/tx/0xc1f66eea98334065dd6158cf18aa1a14d544917b3bb2ae7699cd9f7f577d9b4e",
+      "submitted_at_utc": "2026-12-10T17:20:11.384563+00:00",
+      "acceptance_status": "ACCEPTED",
+      "accepted_at_utc": "2026-12-10T17:20:29.518817+00:00",
+      "finality_status": "FINALIZED",
+      "lifecycle_outcome": "ACCEPTED",
+      "consensus_result": "MAJORITY_AGREE",
+      "leader_execution": "SUCCESS",
+      "votes": {
+        "AGREE": 3,
+        "IDLE": 2
+      },
+      "rounds": "0",
+      "finalized_at_utc": "2026-12-10T17:20:58.221116+00:00"
+    },
+    {
+      "operation": "06_expected_fail_per_address_cap",
+      "method": "open_case",
+      "args": [
+        "CASE-P1B",
+        "0xc5391E56c1202056fBe5B9B4883Bd2BDf1D5511B",
+        "Pair1 Second Estate",
+        "[{\"asset_id\": \"analytics_dash\", \"url\": \"https://raw.githubusercontent.com/JWattjr/semantic-cut-and-choose/62ab3e2b0ea8e50a112a38736f98414c38c608ac/fixtures/c1_analytics_dash.txt\", \"expected_sha256\": \"sha256:311ca7b047bb8de6754baae89891c38e4c1d269c80f81e8a5acdf33cb4b59d8d\"}, {\"asset_id\": \"public_docs\", \"url\": \"https://raw.githubusercontent.com/JWattjr/semantic-cut-and-choose/62ab3e2b0ea8e50a112a38736f98414c38c608ac/fixtures/c1_public_docs.txt\", \"expected_sha256\": \"sha256:82af80efd89af96b75af1aa263dfc98b43db2d042120ea92597bf91980dab8d7\"}]",
+        "[{\"rule_id\": \"R1_NO_DEPENDENCY_SEVERANCE\", \"description\": \"If any asset specification explicitly declares a mandatory operational dependency on another listed estate asset, both assets must be placed in the same bundle. Splitting them across Bundle A and Bundle B is a VIOLATION. If any asset specification states dependencies are TBD or undetermined, return UNCLEAR.\"}]",
+        30,
+        2500,
+        "2026-12-10T18:06:30Z",
+        "2026-12-10T18:26:30Z"
+      ],
+      "actor": "0x10893959699De747D5e4E8C68c62138D2E36234D",
+      "expected_failure": true,
+      "expected_error_hint": "per-address active case cap reached",
+      "started_at_utc": "2026-12-10T17:20:58.225898+00:00",
+      "hash": "0xc573de9e240addc2f8ae9fa8c5a1b00d34bd6ad5c67ff793d068c5165384971b",
+      "explorer_url": "https://explorer-studio.genlayer.com/tx/0xc573de9e240addc2f8ae9fa8c5a1b00d34bd6ad5c67ff793d068c5165384971b",
+      "submitted_at_utc": "2026-12-10T17:21:06.121606+00:00",
+      "acceptance_status": "ACCEPTED",
+      "accepted_at_utc": "2026-12-10T17:21:13.990515+00:00",
       "finality_status": "FINALIZED",
       "lifecycle_outcome": "ACCEPTED",
       "consensus_result": "MAJORITY_AGREE",
       "leader_execution": "ERROR",
+      "votes": {
+        "AGREE": 3,
+        "IDLE": 2
+      },
+      "rounds": "0",
+      "finalized_at_utc": "2026-12-10T17:21:42.626424+00:00"
+    },
+    {
+      "operation": "07_case2_chooser2_approve",
+      "method": "approve_estate",
+      "args": [
+        "sha256:449a0bdb352fc6e72f6b3c820598235b4f297e0fae0120df606819164a3d9ddb"
+      ],
+      "actor": "0x870bf99A2Fff8759742118E77aF32321055f2Ac4",
+      "expected_failure": false,
+      "expected_error_hint": "",
+      "started_at_utc": "2026-12-10T17:21:44.393947+00:00",
+      "hash": "0xd20422fa6d7c14d6e1d655cf7c4ddf102b13bb929976379dbdb6df91f8e98830",
+      "explorer_url": "https://explorer-studio.genlayer.com/tx/0xd20422fa6d7c14d6e1d655cf7c4ddf102b13bb929976379dbdb6df91f8e98830",
+      "submitted_at_utc": "2026-12-10T17:21:51.720209+00:00",
+      "acceptance_status": "ACCEPTED",
+      "accepted_at_utc": "2026-12-10T17:21:59.542216+00:00",
+      "finality_status": "FINALIZED",
+      "lifecycle_outcome": "ACCEPTED",
+      "consensus_result": "MAJORITY_AGREE",
+      "leader_execution": "SUCCESS",
+      "votes": {
+        "AGREE": 3,
+        "IDLE": 2
+      },
+      "rounds": "0",
+      "finalized_at_utc": "2026-12-10T17:22:33.344016+00:00"
+    },
+    {
+      "operation": "08_case2_divider2_open",
+      "method": "open_case",
+      "args": [
+        "CASE-002",
+        "0x870bf99A2Fff8759742118E77aF32321055f2Ac4",
+        "Legacy Relay Unaudited Dissolution",
+        "[{\"asset_id\": \"core_node\", \"url\": \"https://raw.githubusercontent.com/JWattjr/semantic-cut-and-choose/62ab3e2b0ea8e50a112a38736f98414c38c608ac/fixtures/c2_core_node.txt\", \"expected_sha256\": \"sha256:d0a2ccf7c6258ed762364ff4dbe30de0bb471d99c81ee9dc1e81eed3a33d3e1c\"}, {\"asset_id\": \"legacy_bridge\", \"url\": \"https://raw.githubusercontent.com/JWattjr/semantic-cut-and-choose/62ab3e2b0ea8e50a112a38736f98414c38c608ac/fixtures/c2_legacy_bridge_unclear.txt\", \"expected_sha256\": \"sha256:d6bac15feacefa27554e412d20fbac6476aff0e7869bf4886b149054367aa6f8\"}]",
+        "[{\"rule_id\": \"R1_NO_DEPENDENCY_SEVERANCE\", \"description\": \"If any asset specification explicitly declares a mandatory operational dependency on another listed estate asset, both assets must be placed in the same bundle. Splitting them across Bundle A and Bundle B is a VIOLATION. If any asset specification states dependencies are TBD or undetermined, return UNCLEAR.\"}]",
+        60,
+        2500,
+        "2026-12-10T17:37:20Z",
+        "2026-12-10T17:56:30Z"
+      ],
+      "actor": "0x82BEF6BCFF38Db513D6FD0647E0fA2B0b9Bf1aE4",
+      "expected_failure": false,
+      "expected_error_hint": "",
+      "started_at_utc": "2026-12-10T17:22:33.348992+00:00",
+      "hash": "0x7bf0285237c8a3e95da56d40394f8cca6c2969f05afb23025327bd144b225de8",
+      "explorer_url": "https://explorer-studio.genlayer.com/tx/0x7bf0285237c8a3e95da56d40394f8cca6c2969f05afb23025327bd144b225de8",
+      "submitted_at_utc": "2026-12-10T17:22:40.659393+00:00",
+      "acceptance_status": "ACCEPTED",
+      "accepted_at_utc": "2026-12-10T17:22:48.400715+00:00",
+      "finality_status": "FINALIZED",
+      "lifecycle_outcome": "ACCEPTED",
+      "consensus_result": "MAJORITY_AGREE",
+      "leader_execution": "SUCCESS",
       "votes": {
         "AGREE": 4,
         "IDLE": 1
       },
       "rounds": "0",
-      "finalized_at_utc": "2026-12-10T14:42:03.122331+00:00"
+      "finalized_at_utc": "2026-12-10T17:23:22.492229+00:00"
     },
     {
-      "operation": "04_case1_confirm",
-      "method": "confirm_estate",
+      "operation": "09_case3_chooser3_approve",
+      "method": "approve_estate",
       "args": [
-        "CASE-001"
+        "sha256:94b2029651db2acec3430d650b7dbdf273fd970b628d4f3634a5ce26784b7158"
       ],
-      "actor": "0x9B577C67F12E3fF4FE2b0e9A6A6773C727936629",
+      "actor": "0x82Ba928DDFCAFA7341909A5d4924d745F2495Fd7",
       "expected_failure": false,
       "expected_error_hint": "",
-      "started_at_utc": "2026-12-10T14:42:03.125972+00:00",
-      "hash": "0xea8ac4825a4440fe5c277502385503f74ffea2eda3e808b5a2d7a578702835b0",
-      "explorer_url": "https://explorer-studio.genlayer.com/tx/0xea8ac4825a4440fe5c277502385503f74ffea2eda3e808b5a2d7a578702835b0",
-      "submitted_at_utc": "2026-12-10T14:42:10.162670+00:00",
+      "started_at_utc": "2026-12-10T17:23:27.247313+00:00",
+      "hash": "0xf5edc31f787698a8d741599bdf98995ac1e4053212318680fe7dc11312fda07b",
+      "explorer_url": "https://explorer-studio.genlayer.com/tx/0xf5edc31f787698a8d741599bdf98995ac1e4053212318680fe7dc11312fda07b",
+      "submitted_at_utc": "2026-12-10T17:23:34.583418+00:00",
       "acceptance_status": "ACCEPTED",
-      "accepted_at_utc": "2026-12-10T14:42:17.694062+00:00",
+      "accepted_at_utc": "2026-12-10T17:23:42.562003+00:00",
       "finality_status": "FINALIZED",
       "lifecycle_outcome": "ACCEPTED",
       "consensus_result": "MAJORITY_AGREE",
       "leader_execution": "SUCCESS",
-      "votes": {
-        "AGREE": 3,
-        "IDLE": 2
-      },
-      "rounds": "0",
-      "finalized_at_utc": "2026-12-10T14:42:46.127956+00:00"
-    },
-    {
-      "operation": "05_expected_fail_overlapping_partition",
-      "method": "propose_partition",
-      "args": [
-        "CASE-001",
-        "[\"api_server\", \"auth_keys\"]",
-        "[\"auth_keys\", \"analytics_dash\", \"public_docs\"]"
-      ],
-      "actor": "0x483814a6368e3272aCe88E332ee3037D46Ec9477",
-      "expected_failure": true,
-      "expected_error_hint": "strictly disjoint",
-      "started_at_utc": "2026-12-10T14:42:46.132398+00:00",
-      "hash": "0x3afb2fd8d81e4c586a57120365b58cdd98e1eff35fa5d403aebf74d6a8bc3e12",
-      "explorer_url": "https://explorer-studio.genlayer.com/tx/0x3afb2fd8d81e4c586a57120365b58cdd98e1eff35fa5d403aebf74d6a8bc3e12",
-      "submitted_at_utc": "2026-12-10T14:42:53.410814+00:00",
-      "acceptance_status": "ACCEPTED",
-      "accepted_at_utc": "2026-12-10T14:42:55.814649+00:00",
-      "finality_status": "FINALIZED",
-      "lifecycle_outcome": "ACCEPTED",
-      "consensus_result": "MAJORITY_AGREE",
-      "leader_execution": "ERROR",
-      "votes": {
-        "AGREE": 3,
-        "IDLE": 2
-      },
-      "rounds": "0",
-      "finalized_at_utc": "2026-12-10T14:43:29.420254+00:00"
-    },
-    {
-      "operation": "06_case1_propose_poisoned_cut",
-      "method": "propose_partition",
-      "args": [
-        "CASE-001",
-        "[\"api_server\", \"public_docs\"]",
-        "[\"auth_keys\", \"analytics_dash\"]"
-      ],
-      "actor": "0x483814a6368e3272aCe88E332ee3037D46Ec9477",
-      "expected_failure": false,
-      "expected_error_hint": "",
-      "started_at_utc": "2026-12-10T14:43:29.424682+00:00",
-      "hash": "0x92eb9274a878304e109446d2c6f9ef58890fff84eeb7db4fc876311077f1137a",
-      "explorer_url": "https://explorer-studio.genlayer.com/tx/0x92eb9274a878304e109446d2c6f9ef58890fff84eeb7db4fc876311077f1137a",
-      "submitted_at_utc": "2026-12-10T14:43:36.335186+00:00",
-      "acceptance_status": "ACCEPTED",
-      "accepted_at_utc": "2026-12-10T14:43:43.797824+00:00",
-      "finality_status": "FINALIZED",
-      "lifecycle_outcome": "ACCEPTED",
-      "consensus_result": "MAJORITY_AGREE",
-      "leader_execution": "SUCCESS",
-      "votes": {
-        "AGREE": 3,
-        "IDLE": 2
-      },
-      "rounds": "0",
-      "finalized_at_utc": "2026-12-10T14:44:17.163629+00:00"
-    },
-    {
-      "operation": "07_expected_fail_premature_choose",
-      "method": "choose_bundle",
-      "args": [
-        "CASE-001",
-        "A"
-      ],
-      "actor": "0x9B577C67F12E3fF4FE2b0e9A6A6773C727936629",
-      "expected_failure": true,
-      "expected_error_hint": "not open for bundle selection",
-      "started_at_utc": "2026-12-10T14:44:17.167672+00:00",
-      "hash": "0x1b9477a7aa20256d75d6d8b033a8c6ad39a07661a298c3a530e5a97555bf6bf8",
-      "explorer_url": "https://explorer-studio.genlayer.com/tx/0x1b9477a7aa20256d75d6d8b033a8c6ad39a07661a298c3a530e5a97555bf6bf8",
-      "submitted_at_utc": "2026-12-10T14:44:24.085573+00:00",
-      "acceptance_status": "ACCEPTED",
-      "accepted_at_utc": "2026-12-10T14:44:26.550393+00:00",
-      "finality_status": "FINALIZED",
-      "lifecycle_outcome": "ACCEPTED",
-      "consensus_result": "MAJORITY_AGREE",
-      "leader_execution": "ERROR",
       "votes": {
         "AGREE": 4,
         "IDLE": 1
       },
       "rounds": "0",
-      "finalized_at_utc": "2026-12-10T14:45:00.533824+00:00"
+      "finalized_at_utc": "2026-12-10T17:24:11.289761+00:00"
     },
     {
-      "operation": "08_case1_audit_poisoned_cut",
-      "method": "audit_partition",
+      "operation": "10_expected_fail_global_capacity_full",
+      "method": "open_case",
       "args": [
-        "CASE-001"
+        "CASE-003",
+        "0x82Ba928DDFCAFA7341909A5d4924d745F2495Fd7",
+        "Timeout Default Verification Estate",
+        "[{\"asset_id\": \"analytics_dash\", \"url\": \"https://raw.githubusercontent.com/JWattjr/semantic-cut-and-choose/62ab3e2b0ea8e50a112a38736f98414c38c608ac/fixtures/c1_analytics_dash.txt\", \"expected_sha256\": \"sha256:311ca7b047bb8de6754baae89891c38e4c1d269c80f81e8a5acdf33cb4b59d8d\"}, {\"asset_id\": \"public_docs\", \"url\": \"https://raw.githubusercontent.com/JWattjr/semantic-cut-and-choose/62ab3e2b0ea8e50a112a38736f98414c38c608ac/fixtures/c1_public_docs.txt\", \"expected_sha256\": \"sha256:82af80efd89af96b75af1aa263dfc98b43db2d042120ea92597bf91980dab8d7\"}]",
+        "[{\"rule_id\": \"R1_NO_DEPENDENCY_SEVERANCE\", \"description\": \"If any asset specification explicitly declares a mandatory operational dependency on another listed estate asset, both assets must be placed in the same bundle. Splitting them across Bundle A and Bundle B is a VIOLATION. If any asset specification states dependencies are TBD or undetermined, return UNCLEAR.\"}]",
+        40,
+        2500,
+        "2026-12-10T17:44:00Z",
+        "2026-12-10T17:45:10Z"
       ],
-      "actor": "0xBEBbca5683EC819Bea919f9837b54034977b7C51",
-      "expected_failure": false,
-      "expected_error_hint": "",
-      "started_at_utc": "2026-12-10T14:45:00.538242+00:00",
-      "hash": "0xd8549f7dc8419c0d476b70fbd756776bfca4ce705307cceedf45f848918d59b6",
-      "explorer_url": "https://explorer-studio.genlayer.com/tx/0xd8549f7dc8419c0d476b70fbd756776bfca4ce705307cceedf45f848918d59b6",
-      "submitted_at_utc": "2026-12-10T14:45:07.518618+00:00",
+      "actor": "0x4df1D7ec1988d1a1BBDf6AB78bfbBe7452D0bDc4",
+      "expected_failure": true,
+      "expected_error_hint": "active case capacity reached",
+      "started_at_utc": "2026-12-10T17:24:11.294756+00:00",
+      "hash": "0x177e454204dd353c5e765730e99113f338a54567c82a769afb34a5b95e5a6aeb",
+      "explorer_url": "https://explorer-studio.genlayer.com/tx/0x177e454204dd353c5e765730e99113f338a54567c82a769afb34a5b95e5a6aeb",
+      "submitted_at_utc": "2026-12-10T17:24:18.677820+00:00",
       "acceptance_status": "ACCEPTED",
-      "accepted_at_utc": "2026-12-10T14:45:25.293719+00:00",
+      "accepted_at_utc": "2026-12-10T17:24:21.123571+00:00",
       "finality_status": "FINALIZED",
       "lifecycle_outcome": "ACCEPTED",
       "consensus_result": "MAJORITY_AGREE",
-      "leader_execution": "SUCCESS",
+      "leader_execution": "ERROR",
       "votes": {
-        "AGREE": 3,
-        "IDLE": 2
+        "IDLE": 2,
+        "AGREE": 3
       },
       "rounds": "0",
-      "finalized_at_utc": "2026-12-10T14:45:53.741269+00:00"
+      "finalized_at_utc": "2026-12-10T17:24:54.919105+00:00"
     },
     {
-      "operation": "09_case1_propose_clean_cut",
+      "operation": "11_expected_fail_chooser1_propose",
       "method": "propose_partition",
       "args": [
         "CASE-001",
         "[\"api_server\", \"auth_keys\"]",
         "[\"analytics_dash\", \"public_docs\"]"
       ],
-      "actor": "0x483814a6368e3272aCe88E332ee3037D46Ec9477",
+      "actor": "0xc5391E56c1202056fBe5B9B4883Bd2BDf1D5511B",
+      "expected_failure": true,
+      "expected_error_hint": "only divider may propose a partition",
+      "started_at_utc": "2026-12-10T17:24:54.925655+00:00",
+      "hash": "0x2ee503039df05906fd1f29a6b2f0561e5e36fe4128f88d0d8f1b50990d7f02c6",
+      "explorer_url": "https://explorer-studio.genlayer.com/tx/0x2ee503039df05906fd1f29a6b2f0561e5e36fe4128f88d0d8f1b50990d7f02c6",
+      "submitted_at_utc": "2026-12-10T17:25:02.337087+00:00",
+      "acceptance_status": "ACCEPTED",
+      "accepted_at_utc": "2026-12-10T17:25:04.789812+00:00",
+      "finality_status": "FINALIZED",
+      "lifecycle_outcome": "ACCEPTED",
+      "consensus_result": "MAJORITY_AGREE",
+      "leader_execution": "ERROR",
+      "votes": {
+        "AGREE": 3,
+        "IDLE": 2
+      },
+      "rounds": "0",
+      "finalized_at_utc": "2026-12-10T17:25:38.987208+00:00"
+    },
+    {
+      "operation": "12_expected_fail_overlapping_partition",
+      "method": "propose_partition",
+      "args": [
+        "CASE-001",
+        "[\"api_server\", \"auth_keys\"]",
+        "[\"auth_keys\", \"analytics_dash\", \"public_docs\"]"
+      ],
+      "actor": "0x10893959699De747D5e4E8C68c62138D2E36234D",
+      "expected_failure": true,
+      "expected_error_hint": "strictly disjoint",
+      "started_at_utc": "2026-12-10T17:25:38.991753+00:00",
+      "hash": "0xaf6ace69412dd761bae63d37e0b475dae19daf7a6c69e5d4233a3b68d054e19f",
+      "explorer_url": "https://explorer-studio.genlayer.com/tx/0xaf6ace69412dd761bae63d37e0b475dae19daf7a6c69e5d4233a3b68d054e19f",
+      "submitted_at_utc": "2026-12-10T17:25:46.473123+00:00",
+      "acceptance_status": "ACCEPTED",
+      "accepted_at_utc": "2026-12-10T17:25:49.015397+00:00",
+      "finality_status": "FINALIZED",
+      "lifecycle_outcome": "ACCEPTED",
+      "consensus_result": "MAJORITY_AGREE",
+      "leader_execution": "ERROR",
+      "votes": {
+        "AGREE": 4,
+        "IDLE": 1
+      },
+      "rounds": "0",
+      "finalized_at_utc": "2026-12-10T17:26:18.165794+00:00"
+    },
+    {
+      "operation": "13_case1_propose_poisoned_cut",
+      "method": "propose_partition",
+      "args": [
+        "CASE-001",
+        "[\"api_server\", \"public_docs\"]",
+        "[\"auth_keys\", \"analytics_dash\"]"
+      ],
+      "actor": "0x10893959699De747D5e4E8C68c62138D2E36234D",
       "expected_failure": false,
       "expected_error_hint": "",
-      "started_at_utc": "2026-12-10T14:45:55.302218+00:00",
-      "hash": "0x0928c44510f5affd68ecddca997805f474c36ddc48c02d56b60e0f16ff4e122b",
-      "explorer_url": "https://explorer-studio.genlayer.com/tx/0x0928c44510f5affd68ecddca997805f474c36ddc48c02d56b60e0f16ff4e122b",
-      "submitted_at_utc": "2026-12-10T14:46:02.441382+00:00",
+      "started_at_utc": "2026-12-10T17:26:18.171465+00:00",
+      "hash": "0x68dfb1944d4d56b2d223f6956356d9e185d73c2ec65c9b4999c3d946648f47ca",
+      "explorer_url": "https://explorer-studio.genlayer.com/tx/0x68dfb1944d4d56b2d223f6956356d9e185d73c2ec65c9b4999c3d946648f47ca",
+      "submitted_at_utc": "2026-12-10T17:26:25.576460+00:00",
       "acceptance_status": "ACCEPTED",
-      "accepted_at_utc": "2026-12-10T14:46:04.770244+00:00",
+      "accepted_at_utc": "2026-12-10T17:26:33.615986+00:00",
       "finality_status": "FINALIZED",
       "lifecycle_outcome": "ACCEPTED",
       "consensus_result": "MAJORITY_AGREE",
       "leader_execution": "SUCCESS",
       "votes": {
+        "AGREE": 3,
+        "IDLE": 2
+      },
+      "rounds": "0",
+      "finalized_at_utc": "2026-12-10T17:27:02.201203+00:00"
+    },
+    {
+      "operation": "14_expected_fail_premature_choose",
+      "method": "choose_bundle",
+      "args": [
+        "CASE-001",
+        "A"
+      ],
+      "actor": "0xc5391E56c1202056fBe5B9B4883Bd2BDf1D5511B",
+      "expected_failure": true,
+      "expected_error_hint": "not open for bundle selection",
+      "started_at_utc": "2026-12-10T17:27:02.206716+00:00",
+      "hash": "0x0885634d5effb4b470742443545b25d1eb4c44e7ee447705d46f68156474d4cd",
+      "explorer_url": "https://explorer-studio.genlayer.com/tx/0x0885634d5effb4b470742443545b25d1eb4c44e7ee447705d46f68156474d4cd",
+      "submitted_at_utc": "2026-12-10T17:27:09.407852+00:00",
+      "acceptance_status": "ACCEPTED",
+      "accepted_at_utc": "2026-12-10T17:27:17.080110+00:00",
+      "finality_status": "FINALIZED",
+      "lifecycle_outcome": "ACCEPTED",
+      "consensus_result": "MAJORITY_AGREE",
+      "leader_execution": "ERROR",
+      "votes": {
         "IDLE": 2,
         "AGREE": 3
       },
       "rounds": "0",
-      "finalized_at_utc": "2026-12-10T14:46:38.353134+00:00"
+      "finalized_at_utc": "2026-12-10T17:27:49.868171+00:00"
     },
     {
-      "operation": "10_case1_audit_clean_cut",
+      "operation": "15_case1_audit_poisoned_cut",
       "method": "audit_partition",
       "args": [
         "CASE-001"
       ],
-      "actor": "0xBEBbca5683EC819Bea919f9837b54034977b7C51",
+      "actor": "0x12b1A2C63C596Fc23E87ebb54Ee96DB20886e7EE",
       "expected_failure": false,
       "expected_error_hint": "",
-      "started_at_utc": "2026-12-10T14:46:38.357548+00:00",
-      "hash": "0x9b9d5faab696e4bf9ae8ce552ee61c1e829184d5fb2236152960a141507d8998",
-      "explorer_url": "https://explorer-studio.genlayer.com/tx/0x9b9d5faab696e4bf9ae8ce552ee61c1e829184d5fb2236152960a141507d8998",
-      "submitted_at_utc": "2026-12-10T14:46:46.991073+00:00",
+      "started_at_utc": "2026-12-10T17:27:49.872972+00:00",
+      "hash": "0xdca1a67e4c1e07b076894f1567dad85d7f8cc9518f39df74a37298209f3418e9",
+      "explorer_url": "https://explorer-studio.genlayer.com/tx/0xdca1a67e4c1e07b076894f1567dad85d7f8cc9518f39df74a37298209f3418e9",
+      "submitted_at_utc": "2026-12-10T17:27:57.282040+00:00",
       "acceptance_status": "ACCEPTED",
-      "accepted_at_utc": "2026-12-10T14:46:54.485911+00:00",
+      "accepted_at_utc": "2026-12-10T17:28:04.996519+00:00",
       "finality_status": "FINALIZED",
       "lifecycle_outcome": "ACCEPTED",
       "consensus_result": "MAJORITY_AGREE",
@@ -369,104 +579,25 @@
         "IDLE": 2
       },
       "rounds": "0",
-      "finalized_at_utc": "2026-12-10T14:47:27.944955+00:00"
+      "finalized_at_utc": "2026-12-10T17:28:38.804412+00:00"
     },
     {
-      "operation": "11_expected_fail_divider_choose",
-      "method": "choose_bundle",
+      "operation": "16_case1_propose_clean_cut",
+      "method": "propose_partition",
       "args": [
         "CASE-001",
-        "A"
+        "[\"api_server\", \"auth_keys\"]",
+        "[\"analytics_dash\", \"public_docs\"]"
       ],
-      "actor": "0x483814a6368e3272aCe88E332ee3037D46Ec9477",
-      "expected_failure": true,
-      "expected_error_hint": "only chooser may select a bundle",
-      "started_at_utc": "2026-12-10T14:47:29.326902+00:00",
-      "hash": "0xd93305271c827db16a412b33b0e003623150dacab67aceafb50af546a6320ef6",
-      "explorer_url": "https://explorer-studio.genlayer.com/tx/0xd93305271c827db16a412b33b0e003623150dacab67aceafb50af546a6320ef6",
-      "submitted_at_utc": "2026-12-10T14:47:36.637579+00:00",
-      "acceptance_status": "ACCEPTED",
-      "accepted_at_utc": "2026-12-10T14:47:39.045743+00:00",
-      "finality_status": "FINALIZED",
-      "lifecycle_outcome": "ACCEPTED",
-      "consensus_result": "MAJORITY_AGREE",
-      "leader_execution": "ERROR",
-      "votes": {
-        "AGREE": 3,
-        "IDLE": 2
-      },
-      "rounds": "0",
-      "finalized_at_utc": "2026-12-10T14:48:12.512302+00:00"
-    },
-    {
-      "operation": "12_case1_chooser_picks_A",
-      "method": "choose_bundle",
-      "args": [
-        "CASE-001",
-        "A"
-      ],
-      "actor": "0x9B577C67F12E3fF4FE2b0e9A6A6773C727936629",
+      "actor": "0x10893959699De747D5e4E8C68c62138D2E36234D",
       "expected_failure": false,
       "expected_error_hint": "",
-      "started_at_utc": "2026-12-10T14:48:12.517111+00:00",
-      "hash": "0x2df1055018c457f12f041b8bb80147fe63e681782dddd0c1320d0899f9962cbe",
-      "explorer_url": "https://explorer-studio.genlayer.com/tx/0x2df1055018c457f12f041b8bb80147fe63e681782dddd0c1320d0899f9962cbe",
-      "submitted_at_utc": "2026-12-10T14:48:19.411170+00:00",
+      "started_at_utc": "2026-12-10T17:28:41.173830+00:00",
+      "hash": "0xd03f227d150c450f8bd8f1479ddb5d5c009eadee8e6a2d25938e6d1625cd21be",
+      "explorer_url": "https://explorer-studio.genlayer.com/tx/0xd03f227d150c450f8bd8f1479ddb5d5c009eadee8e6a2d25938e6d1625cd21be",
+      "submitted_at_utc": "2026-12-10T17:28:48.522432+00:00",
       "acceptance_status": "ACCEPTED",
-      "accepted_at_utc": "2026-12-10T14:48:21.757629+00:00",
-      "finality_status": "FINALIZED",
-      "lifecycle_outcome": "ACCEPTED",
-      "consensus_result": "MAJORITY_AGREE",
-      "leader_execution": "SUCCESS",
-      "votes": {
-        "AGREE": 3,
-        "IDLE": 2
-      },
-      "rounds": "0",
-      "finalized_at_utc": "2026-12-10T14:48:55.327555+00:00"
-    },
-    {
-      "operation": "13_expected_fail_replay_choose",
-      "method": "choose_bundle",
-      "args": [
-        "CASE-001",
-        "B"
-      ],
-      "actor": "0x9B577C67F12E3fF4FE2b0e9A6A6773C727936629",
-      "expected_failure": true,
-      "expected_error_hint": "not open for bundle selection",
-      "started_at_utc": "2026-12-10T14:48:56.838031+00:00",
-      "hash": "0x4b96686bee93fefad5e547572fabbcedeb8fdc597a8a8f83baec26b5eecbe03e",
-      "explorer_url": "https://explorer-studio.genlayer.com/tx/0x4b96686bee93fefad5e547572fabbcedeb8fdc597a8a8f83baec26b5eecbe03e",
-      "submitted_at_utc": "2026-12-10T14:49:03.774260+00:00",
-      "acceptance_status": "ACCEPTED",
-      "accepted_at_utc": "2026-12-10T14:49:11.374872+00:00",
-      "finality_status": "FINALIZED",
-      "lifecycle_outcome": "ACCEPTED",
-      "consensus_result": "MAJORITY_AGREE",
-      "leader_execution": "ERROR",
-      "votes": {
-        "IDLE": 2,
-        "AGREE": 3
-      },
-      "rounds": "0",
-      "finalized_at_utc": "2026-12-10T14:49:39.606586+00:00"
-    },
-    {
-      "operation": "14_case1_withdraw_divider",
-      "method": "withdraw_bond",
-      "args": [
-        "CASE-001"
-      ],
-      "actor": "0x483814a6368e3272aCe88E332ee3037D46Ec9477",
-      "expected_failure": false,
-      "expected_error_hint": "",
-      "started_at_utc": "2026-12-10T14:49:39.610993+00:00",
-      "hash": "0x11b3ffe952dc8679d5c6244ad3e15801217f64a03682e51ddfe939e2a8db9e71",
-      "explorer_url": "https://explorer-studio.genlayer.com/tx/0x11b3ffe952dc8679d5c6244ad3e15801217f64a03682e51ddfe939e2a8db9e71",
-      "submitted_at_utc": "2026-12-10T14:49:46.661938+00:00",
-      "acceptance_status": "ACCEPTED",
-      "accepted_at_utc": "2026-12-10T14:49:54.128033+00:00",
+      "accepted_at_utc": "2026-12-10T17:28:56.191082+00:00",
       "finality_status": "FINALIZED",
       "lifecycle_outcome": "ACCEPTED",
       "consensus_result": "MAJORITY_AGREE",
@@ -476,23 +607,105 @@
         "IDLE": 1
       },
       "rounds": "0",
-      "finalized_at_utc": "2026-12-10T14:50:22.428100+00:00"
+      "finalized_at_utc": "2026-12-10T17:29:24.773662+00:00"
     },
     {
-      "operation": "15_case1_withdraw_chooser",
-      "method": "withdraw_bond",
+      "operation": "17_case1_audit_clean_cut",
+      "method": "audit_partition",
       "args": [
         "CASE-001"
       ],
-      "actor": "0x9B577C67F12E3fF4FE2b0e9A6A6773C727936629",
+      "actor": "0x12b1A2C63C596Fc23E87ebb54Ee96DB20886e7EE",
       "expected_failure": false,
       "expected_error_hint": "",
-      "started_at_utc": "2026-12-10T14:50:22.432581+00:00",
-      "hash": "0xf98f6418a3072ddf44794ee61e553167a2c127543cc26e24344a0a4aabc13c34",
-      "explorer_url": "https://explorer-studio.genlayer.com/tx/0xf98f6418a3072ddf44794ee61e553167a2c127543cc26e24344a0a4aabc13c34",
-      "submitted_at_utc": "2026-12-10T14:50:29.592466+00:00",
+      "started_at_utc": "2026-12-10T17:29:24.780466+00:00",
+      "hash": "0x6189c94345918e92b09f6c776615de20870dfb6c43ce487b633ab089eb3284b2",
+      "explorer_url": "https://explorer-studio.genlayer.com/tx/0x6189c94345918e92b09f6c776615de20870dfb6c43ce487b633ab089eb3284b2",
+      "submitted_at_utc": "2026-12-10T17:29:32.138067+00:00",
       "acceptance_status": "ACCEPTED",
-      "accepted_at_utc": "2026-12-10T14:50:37.071296+00:00",
+      "accepted_at_utc": "2026-12-10T17:29:55.509322+00:00",
+      "finality_status": "FINALIZED",
+      "lifecycle_outcome": "ACCEPTED",
+      "consensus_result": "MAJORITY_AGREE",
+      "leader_execution": "SUCCESS",
+      "votes": {
+        "AGREE": 3,
+        "IDLE": 2
+      },
+      "rounds": "0",
+      "finalized_at_utc": "2026-12-10T17:30:45.235467+00:00"
+    },
+    {
+      "operation": "18_expected_fail_divider1_choose",
+      "method": "choose_bundle",
+      "args": [
+        "CASE-001",
+        "A"
+      ],
+      "actor": "0x10893959699De747D5e4E8C68c62138D2E36234D",
+      "expected_failure": true,
+      "expected_error_hint": "only chooser may select a bundle",
+      "started_at_utc": "2026-12-10T17:30:46.875157+00:00",
+      "hash": "0x9d2ba4f671e9a25ca01e0ef0c8d46012fdb43ff691850b741a6ea0366bee568d",
+      "explorer_url": "https://explorer-studio.genlayer.com/tx/0x9d2ba4f671e9a25ca01e0ef0c8d46012fdb43ff691850b741a6ea0366bee568d",
+      "submitted_at_utc": "2026-12-10T17:30:54.176987+00:00",
+      "acceptance_status": "ACCEPTED",
+      "accepted_at_utc": "2026-12-10T17:31:12.574000+00:00",
+      "finality_status": "FINALIZED",
+      "lifecycle_outcome": "ACCEPTED",
+      "consensus_result": "MAJORITY_AGREE",
+      "leader_execution": "ERROR",
+      "votes": {
+        "AGREE": 4,
+        "IDLE": 1
+      },
+      "rounds": "0",
+      "finalized_at_utc": "2026-12-10T17:31:41.131809+00:00"
+    },
+    {
+      "operation": "19_case1_chooser1_picks_A",
+      "method": "choose_bundle",
+      "args": [
+        "CASE-001",
+        "A"
+      ],
+      "actor": "0xc5391E56c1202056fBe5B9B4883Bd2BDf1D5511B",
+      "expected_failure": false,
+      "expected_error_hint": "",
+      "started_at_utc": "2026-12-10T17:31:41.137670+00:00",
+      "hash": "0x8b867a10cda7c636a02b3ca820e0cb0df4369dd5316ea7286bdf32095f62b93b",
+      "explorer_url": "https://explorer-studio.genlayer.com/tx/0x8b867a10cda7c636a02b3ca820e0cb0df4369dd5316ea7286bdf32095f62b93b",
+      "submitted_at_utc": "2026-12-10T17:31:48.375154+00:00",
+      "acceptance_status": "ACCEPTED",
+      "accepted_at_utc": "2026-12-10T17:31:56.097321+00:00",
+      "finality_status": "FINALIZED",
+      "lifecycle_outcome": "ACCEPTED",
+      "consensus_result": "MAJORITY_AGREE",
+      "leader_execution": "SUCCESS",
+      "votes": {
+        "IDLE": 2,
+        "AGREE": 3
+      },
+      "rounds": "0",
+      "finalized_at_utc": "2026-12-10T17:32:24.544443+00:00"
+    },
+    {
+      "operation": "20_case2_propose_split",
+      "method": "propose_partition",
+      "args": [
+        "CASE-002",
+        "[\"core_node\"]",
+        "[\"legacy_bridge\"]"
+      ],
+      "actor": "0x82BEF6BCFF38Db513D6FD0647E0fA2B0b9Bf1aE4",
+      "expected_failure": false,
+      "expected_error_hint": "",
+      "started_at_utc": "2026-12-10T17:32:29.043151+00:00",
+      "hash": "0xfb7bfb6e15180f534c051d4a366ad8f8a8e5212db123f273f7aea0afc5494cff",
+      "explorer_url": "https://explorer-studio.genlayer.com/tx/0xfb7bfb6e15180f534c051d4a366ad8f8a8e5212db123f273f7aea0afc5494cff",
+      "submitted_at_utc": "2026-12-10T17:32:36.145338+00:00",
+      "acceptance_status": "ACCEPTED",
+      "accepted_at_utc": "2026-12-10T17:32:43.911414+00:00",
       "finality_status": "FINALIZED",
       "lifecycle_outcome": "ACCEPTED",
       "consensus_result": "MAJORITY_AGREE",
@@ -502,137 +715,23 @@
         "AGREE": 4
       },
       "rounds": "0",
-      "finalized_at_utc": "2026-12-10T14:51:05.343141+00:00"
+      "finalized_at_utc": "2026-12-10T17:33:12.877064+00:00"
     },
     {
-      "operation": "16_expected_fail_replay_withdraw_divider",
-      "method": "withdraw_bond",
-      "args": [
-        "CASE-001"
-      ],
-      "actor": "0x483814a6368e3272aCe88E332ee3037D46Ec9477",
-      "expected_failure": true,
-      "expected_error_hint": "divider bond has already been withdrawn",
-      "started_at_utc": "2026-12-10T14:51:05.347952+00:00",
-      "hash": "0xc3baa848d2ed4ea37219c787257cc642877ebafa577d52ed85a4889a04bb4685",
-      "explorer_url": "https://explorer-studio.genlayer.com/tx/0xc3baa848d2ed4ea37219c787257cc642877ebafa577d52ed85a4889a04bb4685",
-      "submitted_at_utc": "2026-12-10T14:51:12.420196+00:00",
-      "acceptance_status": "ACCEPTED",
-      "accepted_at_utc": "2026-12-10T14:51:14.807580+00:00",
-      "finality_status": "FINALIZED",
-      "lifecycle_outcome": "ACCEPTED",
-      "consensus_result": "MAJORITY_AGREE",
-      "leader_execution": "ERROR",
-      "votes": {
-        "AGREE": 3,
-        "IDLE": 2
-      },
-      "rounds": "0",
-      "finalized_at_utc": "2026-12-10T14:51:48.236782+00:00"
-    },
-    {
-      "operation": "17_case2_open",
-      "method": "open_case",
-      "args": [
-        "CASE-002",
-        "0x9B577C67F12E3fF4FE2b0e9A6A6773C727936629",
-        "Legacy Relay Unaudited Dissolution",
-        "[{\"asset_id\": \"core_node\", \"url\": \"https://raw.githubusercontent.com/JWattjr/semantic-cut-and-choose/c75068c66f4184ced5150979f01aa0a3c24e8770/fixtures/c2_core_node.txt\", \"expected_sha256\": \"sha256:d0a2ccf7c6258ed762364ff4dbe30de0bb471d99c81ee9dc1e81eed3a33d3e1c\"}, {\"asset_id\": \"legacy_bridge\", \"url\": \"https://raw.githubusercontent.com/JWattjr/semantic-cut-and-choose/c75068c66f4184ced5150979f01aa0a3c24e8770/fixtures/c2_legacy_bridge_unclear.txt\", \"expected_sha256\": \"sha256:d6bac15feacefa27554e412d20fbac6476aff0e7869bf4886b149054367aa6f8\"}]",
-        "[{\"rule_id\": \"R1_NO_DEPENDENCY_SEVERANCE\", \"description\": \"If any asset specification explicitly declares a mandatory operational dependency on another listed estate asset, both assets must be placed in the same bundle. Splitting them across Bundle A and Bundle B is a VIOLATION. If any asset specification states dependencies are TBD or undetermined, return UNCLEAR.\"}]",
-        60,
-        2500,
-        "2026-12-10T15:19:42Z",
-        "2026-12-10T15:39:42Z"
-      ],
-      "actor": "0x483814a6368e3272aCe88E332ee3037D46Ec9477",
-      "expected_failure": false,
-      "expected_error_hint": "",
-      "started_at_utc": "2026-12-10T14:51:48.243279+00:00",
-      "hash": "0x00b7773348ded33fd67bfc519f9704e5ba8bea6cf1bbdb3fe15cb7d178e6dc75",
-      "explorer_url": "https://explorer-studio.genlayer.com/tx/0x00b7773348ded33fd67bfc519f9704e5ba8bea6cf1bbdb3fe15cb7d178e6dc75",
-      "submitted_at_utc": "2026-12-10T14:51:55.233340+00:00",
-      "acceptance_status": "ACCEPTED",
-      "accepted_at_utc": "2026-12-10T14:52:02.714747+00:00",
-      "finality_status": "FINALIZED",
-      "lifecycle_outcome": "ACCEPTED",
-      "consensus_result": "MAJORITY_AGREE",
-      "leader_execution": "SUCCESS",
-      "votes": {
-        "AGREE": 4,
-        "IDLE": 1
-      },
-      "rounds": "0",
-      "finalized_at_utc": "2026-12-10T14:52:36.124908+00:00"
-    },
-    {
-      "operation": "18_case2_confirm",
-      "method": "confirm_estate",
-      "args": [
-        "CASE-002"
-      ],
-      "actor": "0x9B577C67F12E3fF4FE2b0e9A6A6773C727936629",
-      "expected_failure": false,
-      "expected_error_hint": "",
-      "started_at_utc": "2026-12-10T14:52:36.129883+00:00",
-      "hash": "0x1a8695c303cabc4644d73f289145187b0586c4a03403bb034f72549eb1367963",
-      "explorer_url": "https://explorer-studio.genlayer.com/tx/0x1a8695c303cabc4644d73f289145187b0586c4a03403bb034f72549eb1367963",
-      "submitted_at_utc": "2026-12-10T14:52:43.187482+00:00",
-      "acceptance_status": "ACCEPTED",
-      "accepted_at_utc": "2026-12-10T14:52:50.807320+00:00",
-      "finality_status": "FINALIZED",
-      "lifecycle_outcome": "ACCEPTED",
-      "consensus_result": "MAJORITY_AGREE",
-      "leader_execution": "SUCCESS",
-      "votes": {
-        "AGREE": 4,
-        "IDLE": 1
-      },
-      "rounds": "0",
-      "finalized_at_utc": "2026-12-10T14:53:19.056339+00:00"
-    },
-    {
-      "operation": "19_case2_propose_split",
-      "method": "propose_partition",
-      "args": [
-        "CASE-002",
-        "[\"core_node\"]",
-        "[\"legacy_bridge\"]"
-      ],
-      "actor": "0x483814a6368e3272aCe88E332ee3037D46Ec9477",
-      "expected_failure": false,
-      "expected_error_hint": "",
-      "started_at_utc": "2026-12-10T14:53:19.061040+00:00",
-      "hash": "0xaa6e0e413bc1f4e6de44d5368597adcaaf88ba6e8bf23e74709dfff3929fecc6",
-      "explorer_url": "https://explorer-studio.genlayer.com/tx/0xaa6e0e413bc1f4e6de44d5368597adcaaf88ba6e8bf23e74709dfff3929fecc6",
-      "submitted_at_utc": "2026-12-10T14:53:26.034492+00:00",
-      "acceptance_status": "ACCEPTED",
-      "accepted_at_utc": "2026-12-10T14:53:33.814838+00:00",
-      "finality_status": "FINALIZED",
-      "lifecycle_outcome": "ACCEPTED",
-      "consensus_result": "MAJORITY_AGREE",
-      "leader_execution": "SUCCESS",
-      "votes": {
-        "AGREE": 4,
-        "IDLE": 1
-      },
-      "rounds": "0",
-      "finalized_at_utc": "2026-12-10T14:54:02.159968+00:00"
-    },
-    {
-      "operation": "20_case2_audit_unclear",
+      "operation": "21_case2_audit_unclear",
       "method": "audit_partition",
       "args": [
         "CASE-002"
       ],
-      "actor": "0xBEBbca5683EC819Bea919f9837b54034977b7C51",
+      "actor": "0x12b1A2C63C596Fc23E87ebb54Ee96DB20886e7EE",
       "expected_failure": false,
       "expected_error_hint": "",
-      "started_at_utc": "2026-12-10T14:54:02.164637+00:00",
-      "hash": "0x72970c5e43169154eba3a5f8dc82294a69bb52a7c3fa2a3fb7aa077c3617e750",
-      "explorer_url": "https://explorer-studio.genlayer.com/tx/0x72970c5e43169154eba3a5f8dc82294a69bb52a7c3fa2a3fb7aa077c3617e750",
-      "submitted_at_utc": "2026-12-10T14:54:09.182614+00:00",
+      "started_at_utc": "2026-12-10T17:33:12.882023+00:00",
+      "hash": "0x66213772ae13e3e63db417610b021ee298b0a18109d3ac33af264966d485be1a",
+      "explorer_url": "https://explorer-studio.genlayer.com/tx/0x66213772ae13e3e63db417610b021ee298b0a18109d3ac33af264966d485be1a",
+      "submitted_at_utc": "2026-12-10T17:33:20.046987+00:00",
       "acceptance_status": "ACCEPTED",
-      "accepted_at_utc": "2026-12-10T14:54:16.678363+00:00",
+      "accepted_at_utc": "2026-12-10T17:33:32.957386+00:00",
       "finality_status": "FINALIZED",
       "lifecycle_outcome": "ACCEPTED",
       "consensus_result": "MAJORITY_AGREE",
@@ -642,24 +741,24 @@
         "AGREE": 3
       },
       "rounds": "0",
-      "finalized_at_utc": "2026-12-10T14:54:50.144547+00:00"
+      "finalized_at_utc": "2026-12-10T17:34:01.841835+00:00"
     },
     {
-      "operation": "21_expected_fail_case2_choose_blocked_on_unclear",
+      "operation": "22_expected_fail_case2_choose_blocked_on_unclear",
       "method": "choose_bundle",
       "args": [
         "CASE-002",
         "A"
       ],
-      "actor": "0x9B577C67F12E3fF4FE2b0e9A6A6773C727936629",
+      "actor": "0x870bf99A2Fff8759742118E77aF32321055f2Ac4",
       "expected_failure": true,
       "expected_error_hint": "not open for bundle selection",
-      "started_at_utc": "2026-12-10T14:54:51.695641+00:00",
-      "hash": "0x94a9f7a774e2e7f85da95200d66de6c36943125b7da2c50b69e9b012a3ed86c4",
-      "explorer_url": "https://explorer-studio.genlayer.com/tx/0x94a9f7a774e2e7f85da95200d66de6c36943125b7da2c50b69e9b012a3ed86c4",
-      "submitted_at_utc": "2026-12-10T14:54:58.732999+00:00",
+      "started_at_utc": "2026-12-10T17:34:03.445472+00:00",
+      "hash": "0x20102cfa21922f6cad75fa308ee65d4c88b0153167f4c084dc67ce433ea21b4a",
+      "explorer_url": "https://explorer-studio.genlayer.com/tx/0x20102cfa21922f6cad75fa308ee65d4c88b0153167f4c084dc67ce433ea21b4a",
+      "submitted_at_utc": "2026-12-10T17:34:10.924377+00:00",
       "acceptance_status": "ACCEPTED",
-      "accepted_at_utc": "2026-12-10T14:55:01.110589+00:00",
+      "accepted_at_utc": "2026-12-10T17:34:13.338261+00:00",
       "finality_status": "FINALIZED",
       "lifecycle_outcome": "ACCEPTED",
       "consensus_result": "MAJORITY_AGREE",
@@ -669,42 +768,343 @@
         "IDLE": 2
       },
       "rounds": "0",
-      "finalized_at_utc": "2026-12-10T14:55:34.417390+00:00"
+      "finalized_at_utc": "2026-12-10T17:34:47.199691+00:00"
+    },
+    {
+      "operation": "23_case2_permissionless_expire",
+      "method": "expire_case",
+      "args": [
+        "CASE-002"
+      ],
+      "actor": "0x12b1A2C63C596Fc23E87ebb54Ee96DB20886e7EE",
+      "expected_failure": false,
+      "expected_error_hint": "",
+      "started_at_utc": "2026-12-10T17:37:22.191874+00:00",
+      "hash": "0x97a918d5f46bd0d486fa9dc28c07fd8fccf893190a7cfd23bbd9ae7d70131f02",
+      "explorer_url": "https://explorer-studio.genlayer.com/tx/0x97a918d5f46bd0d486fa9dc28c07fd8fccf893190a7cfd23bbd9ae7d70131f02",
+      "submitted_at_utc": "2026-12-10T17:37:29.437844+00:00",
+      "acceptance_status": "ACCEPTED",
+      "accepted_at_utc": "2026-12-10T17:37:31.861973+00:00",
+      "finality_status": "FINALIZED",
+      "lifecycle_outcome": "ACCEPTED",
+      "consensus_result": "MAJORITY_AGREE",
+      "leader_execution": "SUCCESS",
+      "votes": {
+        "IDLE": 2,
+        "AGREE": 3
+      },
+      "rounds": "0",
+      "finalized_at_utc": "2026-12-10T17:38:05.757692+00:00"
+    },
+    {
+      "operation": "24_case3_divider3_open_recovered_slot",
+      "method": "open_case",
+      "args": [
+        "CASE-003",
+        "0x82Ba928DDFCAFA7341909A5d4924d745F2495Fd7",
+        "Timeout Default Verification Estate",
+        "[{\"asset_id\": \"analytics_dash\", \"url\": \"https://raw.githubusercontent.com/JWattjr/semantic-cut-and-choose/62ab3e2b0ea8e50a112a38736f98414c38c608ac/fixtures/c1_analytics_dash.txt\", \"expected_sha256\": \"sha256:311ca7b047bb8de6754baae89891c38e4c1d269c80f81e8a5acdf33cb4b59d8d\"}, {\"asset_id\": \"public_docs\", \"url\": \"https://raw.githubusercontent.com/JWattjr/semantic-cut-and-choose/62ab3e2b0ea8e50a112a38736f98414c38c608ac/fixtures/c1_public_docs.txt\", \"expected_sha256\": \"sha256:82af80efd89af96b75af1aa263dfc98b43db2d042120ea92597bf91980dab8d7\"}]",
+        "[{\"rule_id\": \"R1_NO_DEPENDENCY_SEVERANCE\", \"description\": \"If any asset specification explicitly declares a mandatory operational dependency on another listed estate asset, both assets must be placed in the same bundle. Splitting them across Bundle A and Bundle B is a VIOLATION. If any asset specification states dependencies are TBD or undetermined, return UNCLEAR.\"}]",
+        40,
+        2500,
+        "2026-12-10T17:44:00Z",
+        "2026-12-10T17:45:10Z"
+      ],
+      "actor": "0x4df1D7ec1988d1a1BBDf6AB78bfbBe7452D0bDc4",
+      "expected_failure": false,
+      "expected_error_hint": "",
+      "started_at_utc": "2026-12-10T17:38:10.642181+00:00",
+      "hash": "0x5902f733161a70bd2d7b65f72013c808108f0b8694bd662ced4ec90a39fdfc75",
+      "explorer_url": "https://explorer-studio.genlayer.com/tx/0x5902f733161a70bd2d7b65f72013c808108f0b8694bd662ced4ec90a39fdfc75",
+      "submitted_at_utc": "2026-12-10T17:38:18.175948+00:00",
+      "acceptance_status": "ACCEPTED",
+      "accepted_at_utc": "2026-12-10T17:38:25.780857+00:00",
+      "finality_status": "FINALIZED",
+      "lifecycle_outcome": "ACCEPTED",
+      "consensus_result": "MAJORITY_AGREE",
+      "leader_execution": "SUCCESS",
+      "votes": {
+        "IDLE": 2,
+        "AGREE": 3
+      },
+      "rounds": "0",
+      "finalized_at_utc": "2026-12-10T17:38:54.754419+00:00"
+    },
+    {
+      "operation": "25_case3_propose_clean_split",
+      "method": "propose_partition",
+      "args": [
+        "CASE-003",
+        "[\"analytics_dash\"]",
+        "[\"public_docs\"]"
+      ],
+      "actor": "0x4df1D7ec1988d1a1BBDf6AB78bfbBe7452D0bDc4",
+      "expected_failure": false,
+      "expected_error_hint": "",
+      "started_at_utc": "2026-12-10T17:38:54.760754+00:00",
+      "hash": "0x331709ee0c97213e9611f5dc6d6b5309d0d288aa55e6f1e0fa2e50a75471ad17",
+      "explorer_url": "https://explorer-studio.genlayer.com/tx/0x331709ee0c97213e9611f5dc6d6b5309d0d288aa55e6f1e0fa2e50a75471ad17",
+      "submitted_at_utc": "2026-12-10T17:39:02.076598+00:00",
+      "acceptance_status": "ACCEPTED",
+      "accepted_at_utc": "2026-12-10T17:39:05.719273+00:00",
+      "finality_status": "FINALIZED",
+      "lifecycle_outcome": "ACCEPTED",
+      "consensus_result": "MAJORITY_AGREE",
+      "leader_execution": "SUCCESS",
+      "votes": {
+        "AGREE": 3,
+        "IDLE": 2
+      },
+      "rounds": "0",
+      "finalized_at_utc": "2026-12-10T17:39:39.605353+00:00"
+    },
+    {
+      "operation": "26_case3_audit_clean_split",
+      "method": "audit_partition",
+      "args": [
+        "CASE-003"
+      ],
+      "actor": "0x12b1A2C63C596Fc23E87ebb54Ee96DB20886e7EE",
+      "expected_failure": false,
+      "expected_error_hint": "",
+      "started_at_utc": "2026-12-10T17:39:39.610469+00:00",
+      "hash": "0x3682cf99193dfabb8fa9691d1de22f7238ddcafe346ee52a4520ae4ca6d8b38a",
+      "explorer_url": "https://explorer-studio.genlayer.com/tx/0x3682cf99193dfabb8fa9691d1de22f7238ddcafe346ee52a4520ae4ca6d8b38a",
+      "submitted_at_utc": "2026-12-10T17:39:47.254531+00:00",
+      "acceptance_status": "ACCEPTED",
+      "accepted_at_utc": "2026-12-10T17:40:00.175072+00:00",
+      "finality_status": "FINALIZED",
+      "lifecycle_outcome": "ACCEPTED",
+      "consensus_result": "MAJORITY_AGREE",
+      "leader_execution": "SUCCESS",
+      "votes": {
+        "IDLE": 2,
+        "AGREE": 3
+      },
+      "rounds": "0",
+      "finalized_at_utc": "2026-12-10T17:40:34.182295+00:00"
+    },
+    {
+      "operation": "27_case3_permissionless_default_assign",
+      "method": "default_assign",
+      "args": [
+        "CASE-003"
+      ],
+      "actor": "0x12b1A2C63C596Fc23E87ebb54Ee96DB20886e7EE",
+      "expected_failure": false,
+      "expected_error_hint": "",
+      "started_at_utc": "2026-12-10T17:45:11.818008+00:00",
+      "hash": "0x238bb58d7480292141d7abd60a9afc4e5a9be0412d1fb484c79f1d9ddc3cd084",
+      "explorer_url": "https://explorer-studio.genlayer.com/tx/0x238bb58d7480292141d7abd60a9afc4e5a9be0412d1fb484c79f1d9ddc3cd084",
+      "submitted_at_utc": "2026-12-10T17:45:19.194772+00:00",
+      "acceptance_status": "ACCEPTED",
+      "accepted_at_utc": "2026-12-10T17:45:21.539302+00:00",
+      "finality_status": "FINALIZED",
+      "lifecycle_outcome": "ACCEPTED",
+      "consensus_result": "MAJORITY_AGREE",
+      "leader_execution": "SUCCESS",
+      "votes": {
+        "AGREE": 4,
+        "IDLE": 1
+      },
+      "rounds": "0",
+      "finalized_at_utc": "2026-12-10T17:45:56.142712+00:00"
+    },
+    {
+      "operation": "28_case1_delayed_withdraw_divider1",
+      "method": "withdraw_bond",
+      "args": [
+        "CASE-001"
+      ],
+      "actor": "0x10893959699De747D5e4E8C68c62138D2E36234D",
+      "expected_failure": false,
+      "expected_error_hint": "",
+      "started_at_utc": "2026-12-10T17:46:02.482624+00:00",
+      "hash": "0x30420a43b549b324ff622640f2ed2671b8a7115a511439ec923c3e933ca605db",
+      "explorer_url": "https://explorer-studio.genlayer.com/tx/0x30420a43b549b324ff622640f2ed2671b8a7115a511439ec923c3e933ca605db",
+      "submitted_at_utc": "2026-12-10T17:46:10.280092+00:00",
+      "acceptance_status": "ACCEPTED",
+      "accepted_at_utc": "2026-12-10T17:46:12.671349+00:00",
+      "finality_status": "FINALIZED",
+      "lifecycle_outcome": "ACCEPTED",
+      "consensus_result": "MAJORITY_AGREE",
+      "leader_execution": "SUCCESS",
+      "votes": {
+        "AGREE": 3,
+        "IDLE": 2
+      },
+      "rounds": "0",
+      "finalized_at_utc": "2026-12-10T17:46:46.600872+00:00"
+    },
+    {
+      "operation": "29_case1_delayed_withdraw_chooser1",
+      "method": "withdraw_bond",
+      "args": [
+        "CASE-001"
+      ],
+      "actor": "0xc5391E56c1202056fBe5B9B4883Bd2BDf1D5511B",
+      "expected_failure": false,
+      "expected_error_hint": "",
+      "started_at_utc": "2026-12-10T17:46:46.606880+00:00",
+      "hash": "0x41828dcd3d862491bd1ad3f851facfeed4110ca8ec1d3ddccbd887b5cd0ac65f",
+      "explorer_url": "https://explorer-studio.genlayer.com/tx/0x41828dcd3d862491bd1ad3f851facfeed4110ca8ec1d3ddccbd887b5cd0ac65f",
+      "submitted_at_utc": "2026-12-10T17:46:54.120546+00:00",
+      "acceptance_status": "ACCEPTED",
+      "accepted_at_utc": "2026-12-10T17:47:02.529047+00:00",
+      "finality_status": "FINALIZED",
+      "lifecycle_outcome": "ACCEPTED",
+      "consensus_result": "MAJORITY_AGREE",
+      "leader_execution": "SUCCESS",
+      "votes": {
+        "AGREE": 3,
+        "IDLE": 2
+      },
+      "rounds": "0",
+      "finalized_at_utc": "2026-12-10T17:47:31.288520+00:00"
+    },
+    {
+      "operation": "30_expected_fail_replay_withdraw_divider1",
+      "method": "withdraw_bond",
+      "args": [
+        "CASE-001"
+      ],
+      "actor": "0x10893959699De747D5e4E8C68c62138D2E36234D",
+      "expected_failure": true,
+      "expected_error_hint": "divider bond has already been withdrawn",
+      "started_at_utc": "2026-12-10T17:47:31.294389+00:00",
+      "hash": "0xd8bacf1fbcbee2e1163ad848be8c93deec3daf55f6512909b44110da891e0c7d",
+      "explorer_url": "https://explorer-studio.genlayer.com/tx/0xd8bacf1fbcbee2e1163ad848be8c93deec3daf55f6512909b44110da891e0c7d",
+      "submitted_at_utc": "2026-12-10T17:47:38.819285+00:00",
+      "acceptance_status": "ACCEPTED",
+      "accepted_at_utc": "2026-12-10T17:47:46.518507+00:00",
+      "finality_status": "FINALIZED",
+      "lifecycle_outcome": "ACCEPTED",
+      "consensus_result": "MAJORITY_AGREE",
+      "leader_execution": "ERROR",
+      "votes": {
+        "AGREE": 3,
+        "IDLE": 2
+      },
+      "rounds": "0",
+      "finalized_at_utc": "2026-12-10T17:48:21.193829+00:00"
+    },
+    {
+      "operation": "31_case2_delayed_withdraw_divider2",
+      "method": "withdraw_bond",
+      "args": [
+        "CASE-002"
+      ],
+      "actor": "0x82BEF6BCFF38Db513D6FD0647E0fA2B0b9Bf1aE4",
+      "expected_failure": false,
+      "expected_error_hint": "",
+      "started_at_utc": "2026-12-10T17:48:21.200481+00:00",
+      "hash": "0xb17d22546639eb2ecf65c9dfea17e2c9e7ef9a02927c4e7fcb32d37e2202acc6",
+      "explorer_url": "https://explorer-studio.genlayer.com/tx/0xb17d22546639eb2ecf65c9dfea17e2c9e7ef9a02927c4e7fcb32d37e2202acc6",
+      "submitted_at_utc": "2026-12-10T17:48:28.724399+00:00",
+      "acceptance_status": "ACCEPTED",
+      "accepted_at_utc": "2026-12-10T17:48:36.409843+00:00",
+      "finality_status": "FINALIZED",
+      "lifecycle_outcome": "ACCEPTED",
+      "consensus_result": "MAJORITY_AGREE",
+      "leader_execution": "SUCCESS",
+      "votes": {
+        "IDLE": 1,
+        "AGREE": 4
+      },
+      "rounds": "0",
+      "finalized_at_utc": "2026-12-10T17:49:10.639140+00:00"
+    },
+    {
+      "operation": "32_case3_delayed_withdraw_divider3",
+      "method": "withdraw_bond",
+      "args": [
+        "CASE-003"
+      ],
+      "actor": "0x4df1D7ec1988d1a1BBDf6AB78bfbBe7452D0bDc4",
+      "expected_failure": false,
+      "expected_error_hint": "",
+      "started_at_utc": "2026-12-10T17:49:10.644752+00:00",
+      "hash": "0x307dd04145952daa8ec3954ca5316fe5a149ec164a3ef6e9d96323b690980542",
+      "explorer_url": "https://explorer-studio.genlayer.com/tx/0x307dd04145952daa8ec3954ca5316fe5a149ec164a3ef6e9d96323b690980542",
+      "submitted_at_utc": "2026-12-10T17:49:18.029444+00:00",
+      "acceptance_status": "ACCEPTED",
+      "accepted_at_utc": "2026-12-10T17:50:49.040428+00:00",
+      "finality_status": "FINALIZED",
+      "lifecycle_outcome": "ACCEPTED",
+      "consensus_result": "MAJORITY_AGREE",
+      "leader_execution": "SUCCESS",
+      "votes": {
+        "AGREE": 3,
+        "IDLE": 2
+      },
+      "rounds": "0",
+      "finalized_at_utc": "2026-12-10T17:51:18.973199+00:00"
     }
   ],
   "readbacks": {
     "after_deploy": {
-      "cases": [],
+      "active_cases": [],
       "accounting": {
-        "case_count": 0,
+        "active_case_count": 0,
         "conserved": true,
+        "max_active_cases": 2,
+        "max_active_per_address": 1,
+        "max_case_duration_seconds": 7200,
+        "outstanding_bond_liabilities": 0,
+        "outstanding_chooser_liabilities": 0,
+        "outstanding_divider_liabilities": 0,
+        "reclaimed_case_count": 0,
         "synthetic_units_only": true,
         "total_bonds_in": 0,
+        "total_case_count": 0,
         "total_held": 0,
         "total_paid_out": 0
       }
     },
+    "after_capacity_full": {
+      "active_cases": [
+        "CASE-001",
+        "CASE-002"
+      ],
+      "accounting": {
+        "active_case_count": 2,
+        "conserved": true,
+        "max_active_cases": 2,
+        "max_active_per_address": 1,
+        "max_case_duration_seconds": 7200,
+        "outstanding_bond_liabilities": 160,
+        "outstanding_chooser_liabilities": 0,
+        "outstanding_divider_liabilities": 160,
+        "reclaimed_case_count": 0,
+        "synthetic_units_only": true,
+        "total_bonds_in": 160,
+        "total_case_count": 2,
+        "total_held": 160,
+        "total_paid_out": 0
+      }
+    },
     "case1_after_poison_audit": {
+      "active_slot_index": 0,
       "assets": [
         {
           "asset_id": "analytics_dash",
           "expected_sha256": "sha256:311ca7b047bb8de6754baae89891c38e4c1d269c80f81e8a5acdf33cb4b59d8d",
-          "url": "https://raw.githubusercontent.com/JWattjr/semantic-cut-and-choose/c75068c66f4184ced5150979f01aa0a3c24e8770/fixtures/c1_analytics_dash.txt"
+          "url": "https://raw.githubusercontent.com/JWattjr/semantic-cut-and-choose/62ab3e2b0ea8e50a112a38736f98414c38c608ac/fixtures/c1_analytics_dash.txt"
         },
         {
           "asset_id": "api_server",
           "expected_sha256": "sha256:7eac0039c8e60a5968745a70da08ed3463c8fe2e822ed2c6b82f345279b75beb",
-          "url": "https://raw.githubusercontent.com/JWattjr/semantic-cut-and-choose/c75068c66f4184ced5150979f01aa0a3c24e8770/fixtures/c1_api_server.txt"
+          "url": "https://raw.githubusercontent.com/JWattjr/semantic-cut-and-choose/62ab3e2b0ea8e50a112a38736f98414c38c608ac/fixtures/c1_api_server.txt"
         },
         {
           "asset_id": "auth_keys",
           "expected_sha256": "sha256:32d5a492e45f802418ce3fce2ec655ff1b36166c26c21f56f208a5979dfd8c81",
-          "url": "https://raw.githubusercontent.com/JWattjr/semantic-cut-and-choose/c75068c66f4184ced5150979f01aa0a3c24e8770/fixtures/c1_auth_keys.txt"
+          "url": "https://raw.githubusercontent.com/JWattjr/semantic-cut-and-choose/62ab3e2b0ea8e50a112a38736f98414c38c608ac/fixtures/c1_auth_keys.txt"
         },
         {
           "asset_id": "public_docs",
           "expected_sha256": "sha256:82af80efd89af96b75af1aa263dfc98b43db2d042120ea92597bf91980dab8d7",
-          "url": "https://raw.githubusercontent.com/JWattjr/semantic-cut-and-choose/c75068c66f4184ced5150979f01aa0a3c24e8770/fixtures/c1_public_docs.txt"
+          "url": "https://raw.githubusercontent.com/JWattjr/semantic-cut-and-choose/62ab3e2b0ea8e50a112a38736f98414c38c608ac/fixtures/c1_public_docs.txt"
         }
       ],
       "attempts_used": 1,
@@ -725,7 +1125,7 @@
               "status": "VIOLATION"
             }
           ],
-          "snapshot_digest": "sha256:6404947e1ce1701ff9a606f71874ff21ce8a42dc6577be842ada23d6aa017c93",
+          "snapshot_digest": "sha256:d179c3b5810996e94ca01bb1e9c66354e027ad3d1511b9723966b114a55dff4b",
           "sources": [
             {
               "asset_id": "analytics_dash",
@@ -734,7 +1134,7 @@
               "fetched_sha256": "sha256:311ca7b047bb8de6754baae89891c38e4c1d269c80f81e8a5acdf33cb4b59d8d",
               "raw_bytes": 301,
               "status": "VERIFIED",
-              "url": "https://raw.githubusercontent.com/JWattjr/semantic-cut-and-choose/c75068c66f4184ced5150979f01aa0a3c24e8770/fixtures/c1_analytics_dash.txt"
+              "url": "https://raw.githubusercontent.com/JWattjr/semantic-cut-and-choose/62ab3e2b0ea8e50a112a38736f98414c38c608ac/fixtures/c1_analytics_dash.txt"
             },
             {
               "asset_id": "api_server",
@@ -743,7 +1143,7 @@
               "fetched_sha256": "sha256:7eac0039c8e60a5968745a70da08ed3463c8fe2e822ed2c6b82f345279b75beb",
               "raw_bytes": 364,
               "status": "VERIFIED",
-              "url": "https://raw.githubusercontent.com/JWattjr/semantic-cut-and-choose/c75068c66f4184ced5150979f01aa0a3c24e8770/fixtures/c1_api_server.txt"
+              "url": "https://raw.githubusercontent.com/JWattjr/semantic-cut-and-choose/62ab3e2b0ea8e50a112a38736f98414c38c608ac/fixtures/c1_api_server.txt"
             },
             {
               "asset_id": "auth_keys",
@@ -752,7 +1152,7 @@
               "fetched_sha256": "sha256:32d5a492e45f802418ce3fce2ec655ff1b36166c26c21f56f208a5979dfd8c81",
               "raw_bytes": 369,
               "status": "VERIFIED",
-              "url": "https://raw.githubusercontent.com/JWattjr/semantic-cut-and-choose/c75068c66f4184ced5150979f01aa0a3c24e8770/fixtures/c1_auth_keys.txt"
+              "url": "https://raw.githubusercontent.com/JWattjr/semantic-cut-and-choose/62ab3e2b0ea8e50a112a38736f98414c38c608ac/fixtures/c1_auth_keys.txt"
             },
             {
               "asset_id": "public_docs",
@@ -761,15 +1161,15 @@
               "fetched_sha256": "sha256:82af80efd89af96b75af1aa263dfc98b43db2d042120ea92597bf91980dab8d7",
               "raw_bytes": 282,
               "status": "VERIFIED",
-              "url": "https://raw.githubusercontent.com/JWattjr/semantic-cut-and-choose/c75068c66f4184ced5150979f01aa0a3c24e8770/fixtures/c1_public_docs.txt"
+              "url": "https://raw.githubusercontent.com/JWattjr/semantic-cut-and-choose/62ab3e2b0ea8e50a112a38736f98414c38c608ac/fixtures/c1_public_docs.txt"
             }
           ]
         }
       ],
       "bond_units": 100,
       "case_id": "CASE-001",
-      "choose_deadline_iso": "2026-12-10T15:39:42Z",
-      "chooser": "0x9b577c67f12e3ff4fe2b0e9a6a6773c727936629",
+      "choose_deadline_iso": "2026-12-10T18:26:30Z",
+      "chooser": "0xc5391e56c1202056fbe5b9b4883bd2bdf1d5511b",
       "chooser_slash_award": 25,
       "chooser_withdrawn": false,
       "chosen_bundle": "",
@@ -785,10 +1185,11 @@
         ],
         "partition_digest": "sha256:50700b779a0c17a412e1b389fee3649faf1af825044b72fc21f18f706b9eb7c3"
       },
-      "cut_deadline_iso": "2026-12-10T15:19:42Z",
-      "divider": "0x483814a6368e3272ace88e332ee3037d46ec9477",
+      "cut_deadline_iso": "2026-12-10T18:06:30Z",
+      "divider": "0x10893959699de747d5e4e8c68c62138d2e36234d",
       "divider_bond_remaining": 75,
       "divider_withdrawn": false,
+      "estate_digest": "sha256:c96e245fc46eed5dd7a22c71e09901ca75f4f9acf21372c2e23cb53ea931caae",
       "estate_title": "Joint Cloud Platform Dissolution",
       "max_attempts": 2,
       "ownership": {},
@@ -799,29 +1200,31 @@
         }
       ],
       "slash_bps": 2500,
+      "slot_released": false,
       "status": "OPEN"
     },
     "case1_after_clean_audit": {
+      "active_slot_index": 0,
       "assets": [
         {
           "asset_id": "analytics_dash",
           "expected_sha256": "sha256:311ca7b047bb8de6754baae89891c38e4c1d269c80f81e8a5acdf33cb4b59d8d",
-          "url": "https://raw.githubusercontent.com/JWattjr/semantic-cut-and-choose/c75068c66f4184ced5150979f01aa0a3c24e8770/fixtures/c1_analytics_dash.txt"
+          "url": "https://raw.githubusercontent.com/JWattjr/semantic-cut-and-choose/62ab3e2b0ea8e50a112a38736f98414c38c608ac/fixtures/c1_analytics_dash.txt"
         },
         {
           "asset_id": "api_server",
           "expected_sha256": "sha256:7eac0039c8e60a5968745a70da08ed3463c8fe2e822ed2c6b82f345279b75beb",
-          "url": "https://raw.githubusercontent.com/JWattjr/semantic-cut-and-choose/c75068c66f4184ced5150979f01aa0a3c24e8770/fixtures/c1_api_server.txt"
+          "url": "https://raw.githubusercontent.com/JWattjr/semantic-cut-and-choose/62ab3e2b0ea8e50a112a38736f98414c38c608ac/fixtures/c1_api_server.txt"
         },
         {
           "asset_id": "auth_keys",
           "expected_sha256": "sha256:32d5a492e45f802418ce3fce2ec655ff1b36166c26c21f56f208a5979dfd8c81",
-          "url": "https://raw.githubusercontent.com/JWattjr/semantic-cut-and-choose/c75068c66f4184ced5150979f01aa0a3c24e8770/fixtures/c1_auth_keys.txt"
+          "url": "https://raw.githubusercontent.com/JWattjr/semantic-cut-and-choose/62ab3e2b0ea8e50a112a38736f98414c38c608ac/fixtures/c1_auth_keys.txt"
         },
         {
           "asset_id": "public_docs",
           "expected_sha256": "sha256:82af80efd89af96b75af1aa263dfc98b43db2d042120ea92597bf91980dab8d7",
-          "url": "https://raw.githubusercontent.com/JWattjr/semantic-cut-and-choose/c75068c66f4184ced5150979f01aa0a3c24e8770/fixtures/c1_public_docs.txt"
+          "url": "https://raw.githubusercontent.com/JWattjr/semantic-cut-and-choose/62ab3e2b0ea8e50a112a38736f98414c38c608ac/fixtures/c1_public_docs.txt"
         }
       ],
       "attempts_used": 2,
@@ -842,7 +1245,7 @@
               "status": "VIOLATION"
             }
           ],
-          "snapshot_digest": "sha256:6404947e1ce1701ff9a606f71874ff21ce8a42dc6577be842ada23d6aa017c93",
+          "snapshot_digest": "sha256:d179c3b5810996e94ca01bb1e9c66354e027ad3d1511b9723966b114a55dff4b",
           "sources": [
             {
               "asset_id": "analytics_dash",
@@ -851,7 +1254,7 @@
               "fetched_sha256": "sha256:311ca7b047bb8de6754baae89891c38e4c1d269c80f81e8a5acdf33cb4b59d8d",
               "raw_bytes": 301,
               "status": "VERIFIED",
-              "url": "https://raw.githubusercontent.com/JWattjr/semantic-cut-and-choose/c75068c66f4184ced5150979f01aa0a3c24e8770/fixtures/c1_analytics_dash.txt"
+              "url": "https://raw.githubusercontent.com/JWattjr/semantic-cut-and-choose/62ab3e2b0ea8e50a112a38736f98414c38c608ac/fixtures/c1_analytics_dash.txt"
             },
             {
               "asset_id": "api_server",
@@ -860,7 +1263,7 @@
               "fetched_sha256": "sha256:7eac0039c8e60a5968745a70da08ed3463c8fe2e822ed2c6b82f345279b75beb",
               "raw_bytes": 364,
               "status": "VERIFIED",
-              "url": "https://raw.githubusercontent.com/JWattjr/semantic-cut-and-choose/c75068c66f4184ced5150979f01aa0a3c24e8770/fixtures/c1_api_server.txt"
+              "url": "https://raw.githubusercontent.com/JWattjr/semantic-cut-and-choose/62ab3e2b0ea8e50a112a38736f98414c38c608ac/fixtures/c1_api_server.txt"
             },
             {
               "asset_id": "auth_keys",
@@ -869,7 +1272,7 @@
               "fetched_sha256": "sha256:32d5a492e45f802418ce3fce2ec655ff1b36166c26c21f56f208a5979dfd8c81",
               "raw_bytes": 369,
               "status": "VERIFIED",
-              "url": "https://raw.githubusercontent.com/JWattjr/semantic-cut-and-choose/c75068c66f4184ced5150979f01aa0a3c24e8770/fixtures/c1_auth_keys.txt"
+              "url": "https://raw.githubusercontent.com/JWattjr/semantic-cut-and-choose/62ab3e2b0ea8e50a112a38736f98414c38c608ac/fixtures/c1_auth_keys.txt"
             },
             {
               "asset_id": "public_docs",
@@ -878,7 +1281,7 @@
               "fetched_sha256": "sha256:82af80efd89af96b75af1aa263dfc98b43db2d042120ea92597bf91980dab8d7",
               "raw_bytes": 282,
               "status": "VERIFIED",
-              "url": "https://raw.githubusercontent.com/JWattjr/semantic-cut-and-choose/c75068c66f4184ced5150979f01aa0a3c24e8770/fixtures/c1_public_docs.txt"
+              "url": "https://raw.githubusercontent.com/JWattjr/semantic-cut-and-choose/62ab3e2b0ea8e50a112a38736f98414c38c608ac/fixtures/c1_public_docs.txt"
             }
           ]
         },
@@ -895,7 +1298,7 @@
               "status": "VIABLE"
             }
           ],
-          "snapshot_digest": "sha256:c83fdf4e1484e2e46d82b05645ddb45ce12edc336cbcd2604fb873b3f9ab619f",
+          "snapshot_digest": "sha256:e55e8f2522da40f7e4ccb88826a9a24de0bd3155e2e46dc5376662527e725f27",
           "sources": [
             {
               "asset_id": "analytics_dash",
@@ -904,7 +1307,7 @@
               "fetched_sha256": "sha256:311ca7b047bb8de6754baae89891c38e4c1d269c80f81e8a5acdf33cb4b59d8d",
               "raw_bytes": 301,
               "status": "VERIFIED",
-              "url": "https://raw.githubusercontent.com/JWattjr/semantic-cut-and-choose/c75068c66f4184ced5150979f01aa0a3c24e8770/fixtures/c1_analytics_dash.txt"
+              "url": "https://raw.githubusercontent.com/JWattjr/semantic-cut-and-choose/62ab3e2b0ea8e50a112a38736f98414c38c608ac/fixtures/c1_analytics_dash.txt"
             },
             {
               "asset_id": "api_server",
@@ -913,7 +1316,7 @@
               "fetched_sha256": "sha256:7eac0039c8e60a5968745a70da08ed3463c8fe2e822ed2c6b82f345279b75beb",
               "raw_bytes": 364,
               "status": "VERIFIED",
-              "url": "https://raw.githubusercontent.com/JWattjr/semantic-cut-and-choose/c75068c66f4184ced5150979f01aa0a3c24e8770/fixtures/c1_api_server.txt"
+              "url": "https://raw.githubusercontent.com/JWattjr/semantic-cut-and-choose/62ab3e2b0ea8e50a112a38736f98414c38c608ac/fixtures/c1_api_server.txt"
             },
             {
               "asset_id": "auth_keys",
@@ -922,7 +1325,7 @@
               "fetched_sha256": "sha256:32d5a492e45f802418ce3fce2ec655ff1b36166c26c21f56f208a5979dfd8c81",
               "raw_bytes": 369,
               "status": "VERIFIED",
-              "url": "https://raw.githubusercontent.com/JWattjr/semantic-cut-and-choose/c75068c66f4184ced5150979f01aa0a3c24e8770/fixtures/c1_auth_keys.txt"
+              "url": "https://raw.githubusercontent.com/JWattjr/semantic-cut-and-choose/62ab3e2b0ea8e50a112a38736f98414c38c608ac/fixtures/c1_auth_keys.txt"
             },
             {
               "asset_id": "public_docs",
@@ -931,15 +1334,15 @@
               "fetched_sha256": "sha256:82af80efd89af96b75af1aa263dfc98b43db2d042120ea92597bf91980dab8d7",
               "raw_bytes": 282,
               "status": "VERIFIED",
-              "url": "https://raw.githubusercontent.com/JWattjr/semantic-cut-and-choose/c75068c66f4184ced5150979f01aa0a3c24e8770/fixtures/c1_public_docs.txt"
+              "url": "https://raw.githubusercontent.com/JWattjr/semantic-cut-and-choose/62ab3e2b0ea8e50a112a38736f98414c38c608ac/fixtures/c1_public_docs.txt"
             }
           ]
         }
       ],
       "bond_units": 100,
       "case_id": "CASE-001",
-      "choose_deadline_iso": "2026-12-10T15:39:42Z",
-      "chooser": "0x9b577c67f12e3ff4fe2b0e9a6a6773c727936629",
+      "choose_deadline_iso": "2026-12-10T18:26:30Z",
+      "chooser": "0xc5391e56c1202056fbe5b9b4883bd2bdf1d5511b",
       "chooser_slash_award": 25,
       "chooser_withdrawn": false,
       "chosen_bundle": "",
@@ -955,10 +1358,11 @@
         ],
         "partition_digest": "sha256:8407fef164a57142a977ceabb8a7d5883f59b607a38c8cff9298f6dea5ca42a3"
       },
-      "cut_deadline_iso": "2026-12-10T15:19:42Z",
-      "divider": "0x483814a6368e3272ace88e332ee3037d46ec9477",
+      "cut_deadline_iso": "2026-12-10T18:06:30Z",
+      "divider": "0x10893959699de747d5e4e8c68c62138d2e36234d",
       "divider_bond_remaining": 75,
       "divider_withdrawn": false,
+      "estate_digest": "sha256:c96e245fc46eed5dd7a22c71e09901ca75f4f9acf21372c2e23cb53ea931caae",
       "estate_title": "Joint Cloud Platform Dissolution",
       "max_attempts": 2,
       "ownership": {},
@@ -969,30 +1373,54 @@
         }
       ],
       "slash_bps": 2500,
+      "slot_released": false,
       "status": "CHOOSE_OPEN"
     },
-    "case1_ownership": {
-      "case_id": "CASE-001",
-      "chosen_bundle": "A",
+    "after_case1_settled_and_reclaimed": {
       "ownership": {
-        "analytics_dash": "0x483814a6368e3272ace88e332ee3037d46ec9477",
-        "api_server": "0x9b577c67f12e3ff4fe2b0e9a6a6773c727936629",
-        "auth_keys": "0x9b577c67f12e3ff4fe2b0e9a6a6773c727936629",
-        "public_docs": "0x483814a6368e3272ace88e332ee3037d46ec9477"
+        "case_id": "CASE-001",
+        "chosen_bundle": "A",
+        "ownership": {
+          "analytics_dash": "0x10893959699de747d5e4e8c68c62138d2e36234d",
+          "api_server": "0xc5391e56c1202056fbe5b9b4883bd2bdf1d5511b",
+          "auth_keys": "0xc5391e56c1202056fbe5b9b4883bd2bdf1d5511b",
+          "public_docs": "0x10893959699de747d5e4e8c68c62138d2e36234d"
+        },
+        "slot_released": true,
+        "status": "SETTLED"
       },
-      "status": "SETTLED"
+      "active_cases": [
+        "CASE-002"
+      ],
+      "accounting": {
+        "active_case_count": 1,
+        "conserved": true,
+        "max_active_cases": 2,
+        "max_active_per_address": 1,
+        "max_case_duration_seconds": 7200,
+        "outstanding_bond_liabilities": 160,
+        "outstanding_chooser_liabilities": 25,
+        "outstanding_divider_liabilities": 135,
+        "reclaimed_case_count": 1,
+        "synthetic_units_only": true,
+        "total_bonds_in": 160,
+        "total_case_count": 2,
+        "total_held": 160,
+        "total_paid_out": 0
+      }
     },
     "case2_after_unclear_audit": {
+      "active_slot_index": 1,
       "assets": [
         {
           "asset_id": "core_node",
           "expected_sha256": "sha256:d0a2ccf7c6258ed762364ff4dbe30de0bb471d99c81ee9dc1e81eed3a33d3e1c",
-          "url": "https://raw.githubusercontent.com/JWattjr/semantic-cut-and-choose/c75068c66f4184ced5150979f01aa0a3c24e8770/fixtures/c2_core_node.txt"
+          "url": "https://raw.githubusercontent.com/JWattjr/semantic-cut-and-choose/62ab3e2b0ea8e50a112a38736f98414c38c608ac/fixtures/c2_core_node.txt"
         },
         {
           "asset_id": "legacy_bridge",
           "expected_sha256": "sha256:d6bac15feacefa27554e412d20fbac6476aff0e7869bf4886b149054367aa6f8",
-          "url": "https://raw.githubusercontent.com/JWattjr/semantic-cut-and-choose/c75068c66f4184ced5150979f01aa0a3c24e8770/fixtures/c2_legacy_bridge_unclear.txt"
+          "url": "https://raw.githubusercontent.com/JWattjr/semantic-cut-and-choose/62ab3e2b0ea8e50a112a38736f98414c38c608ac/fixtures/c2_legacy_bridge_unclear.txt"
         }
       ],
       "attempts_used": 1,
@@ -1010,7 +1438,7 @@
               "status": "UNCLEAR"
             }
           ],
-          "snapshot_digest": "sha256:77fad86ffd73061a6e988708f376e53e36187bdacc919ce9211a3258b998d5cc",
+          "snapshot_digest": "sha256:a780cbb7e81a3ed1c1a7a6526035e2f8ea9d952899fe88ed557089706470fce2",
           "sources": [
             {
               "asset_id": "core_node",
@@ -1019,7 +1447,7 @@
               "fetched_sha256": "sha256:d0a2ccf7c6258ed762364ff4dbe30de0bb471d99c81ee9dc1e81eed3a33d3e1c",
               "raw_bytes": 157,
               "status": "VERIFIED",
-              "url": "https://raw.githubusercontent.com/JWattjr/semantic-cut-and-choose/c75068c66f4184ced5150979f01aa0a3c24e8770/fixtures/c2_core_node.txt"
+              "url": "https://raw.githubusercontent.com/JWattjr/semantic-cut-and-choose/62ab3e2b0ea8e50a112a38736f98414c38c608ac/fixtures/c2_core_node.txt"
             },
             {
               "asset_id": "legacy_bridge",
@@ -1028,15 +1456,15 @@
               "fetched_sha256": "sha256:d6bac15feacefa27554e412d20fbac6476aff0e7869bf4886b149054367aa6f8",
               "raw_bytes": 271,
               "status": "VERIFIED",
-              "url": "https://raw.githubusercontent.com/JWattjr/semantic-cut-and-choose/c75068c66f4184ced5150979f01aa0a3c24e8770/fixtures/c2_legacy_bridge_unclear.txt"
+              "url": "https://raw.githubusercontent.com/JWattjr/semantic-cut-and-choose/62ab3e2b0ea8e50a112a38736f98414c38c608ac/fixtures/c2_legacy_bridge_unclear.txt"
             }
           ]
         }
       ],
       "bond_units": 60,
       "case_id": "CASE-002",
-      "choose_deadline_iso": "2026-12-10T15:39:42Z",
-      "chooser": "0x9b577c67f12e3ff4fe2b0e9a6a6773c727936629",
+      "choose_deadline_iso": "2026-12-10T17:56:30Z",
+      "chooser": "0x870bf99a2fff8759742118e77af32321055f2ac4",
       "chooser_slash_award": 0,
       "chooser_withdrawn": false,
       "chosen_bundle": "",
@@ -1050,10 +1478,11 @@
         ],
         "partition_digest": "sha256:68133e192ed4b7c6fe32bf5b4e8dfc6804767f00655d46b4b91ec01114b98299"
       },
-      "cut_deadline_iso": "2026-12-10T15:19:42Z",
-      "divider": "0x483814a6368e3272ace88e332ee3037d46ec9477",
+      "cut_deadline_iso": "2026-12-10T17:37:20Z",
+      "divider": "0x82bef6bcff38db513d6fd0647e0fa2b0b9bf1ae4",
       "divider_bond_remaining": 60,
       "divider_withdrawn": false,
+      "estate_digest": "sha256:449a0bdb352fc6e72f6b3c820598235b4f297e0fae0120df606819164a3d9ddb",
       "estate_title": "Legacy Relay Unaudited Dissolution",
       "max_attempts": 2,
       "ownership": {},
@@ -1064,42 +1493,393 @@
         }
       ],
       "slash_bps": 2500,
+      "slot_released": false,
       "status": "OPEN"
     },
-    "final": {
-      "cases": [
-        "CASE-001",
-        "CASE-002"
-      ],
+    "after_case2_expired_reclaimed": {
+      "case2": {
+        "active_slot_index": 1,
+        "assets": [
+          {
+            "asset_id": "core_node",
+            "expected_sha256": "sha256:d0a2ccf7c6258ed762364ff4dbe30de0bb471d99c81ee9dc1e81eed3a33d3e1c",
+            "url": "https://raw.githubusercontent.com/JWattjr/semantic-cut-and-choose/62ab3e2b0ea8e50a112a38736f98414c38c608ac/fixtures/c2_core_node.txt"
+          },
+          {
+            "asset_id": "legacy_bridge",
+            "expected_sha256": "sha256:d6bac15feacefa27554e412d20fbac6476aff0e7869bf4886b149054367aa6f8",
+            "url": "https://raw.githubusercontent.com/JWattjr/semantic-cut-and-choose/62ab3e2b0ea8e50a112a38736f98414c38c608ac/fixtures/c2_legacy_bridge_unclear.txt"
+          }
+        ],
+        "attempts_used": 1,
+        "audit_history": [
+          {
+            "attempt": 1,
+            "audit_mode": "JUDGED",
+            "case_id": "CASE-002",
+            "overall_status": "UNCLEAR",
+            "partition_digest": "sha256:68133e192ed4b7c6fe32bf5b4e8dfc6804767f00655d46b4b91ec01114b98299",
+            "per_rule": [
+              {
+                "rule_id": "R1_NO_DEPENDENCY_SEVERANCE",
+                "severed_assets": [],
+                "status": "UNCLEAR"
+              }
+            ],
+            "snapshot_digest": "sha256:a780cbb7e81a3ed1c1a7a6526035e2f8ea9d952899fe88ed557089706470fce2",
+            "sources": [
+              {
+                "asset_id": "core_node",
+                "available": true,
+                "expected_sha256": "sha256:d0a2ccf7c6258ed762364ff4dbe30de0bb471d99c81ee9dc1e81eed3a33d3e1c",
+                "fetched_sha256": "sha256:d0a2ccf7c6258ed762364ff4dbe30de0bb471d99c81ee9dc1e81eed3a33d3e1c",
+                "raw_bytes": 157,
+                "status": "VERIFIED",
+                "url": "https://raw.githubusercontent.com/JWattjr/semantic-cut-and-choose/62ab3e2b0ea8e50a112a38736f98414c38c608ac/fixtures/c2_core_node.txt"
+              },
+              {
+                "asset_id": "legacy_bridge",
+                "available": true,
+                "expected_sha256": "sha256:d6bac15feacefa27554e412d20fbac6476aff0e7869bf4886b149054367aa6f8",
+                "fetched_sha256": "sha256:d6bac15feacefa27554e412d20fbac6476aff0e7869bf4886b149054367aa6f8",
+                "raw_bytes": 271,
+                "status": "VERIFIED",
+                "url": "https://raw.githubusercontent.com/JWattjr/semantic-cut-and-choose/62ab3e2b0ea8e50a112a38736f98414c38c608ac/fixtures/c2_legacy_bridge_unclear.txt"
+              }
+            ]
+          }
+        ],
+        "bond_units": 60,
+        "case_id": "CASE-002",
+        "choose_deadline_iso": "2026-12-10T17:56:30Z",
+        "chooser": "0x870bf99a2fff8759742118e77af32321055f2ac4",
+        "chooser_slash_award": 0,
+        "chooser_withdrawn": false,
+        "chosen_bundle": "",
+        "current_partition": {
+          "attempt": 1,
+          "bundle_a": [
+            "core_node"
+          ],
+          "bundle_b": [
+            "legacy_bridge"
+          ],
+          "partition_digest": "sha256:68133e192ed4b7c6fe32bf5b4e8dfc6804767f00655d46b4b91ec01114b98299"
+        },
+        "cut_deadline_iso": "2026-12-10T17:37:20Z",
+        "divider": "0x82bef6bcff38db513d6fd0647e0fa2b0b9bf1ae4",
+        "divider_bond_remaining": 60,
+        "divider_withdrawn": false,
+        "estate_digest": "sha256:449a0bdb352fc6e72f6b3c820598235b4f297e0fae0120df606819164a3d9ddb",
+        "estate_title": "Legacy Relay Unaudited Dissolution",
+        "max_attempts": 2,
+        "ownership": {},
+        "rules": [
+          {
+            "description": "If any asset specification explicitly declares a mandatory operational dependency on another listed estate asset, both assets must be placed in the same bundle. Splitting them across Bundle A and Bundle B is a VIOLATION. If any asset specification states dependencies are TBD or undetermined, return UNCLEAR.",
+            "rule_id": "R1_NO_DEPENDENCY_SEVERANCE"
+          }
+        ],
+        "slash_bps": 2500,
+        "slot_released": true,
+        "status": "EXPIRED_UNRESOLVED"
+      },
+      "active_cases": [],
       "accounting": {
-        "case_count": 2,
+        "active_case_count": 0,
         "conserved": true,
+        "max_active_cases": 2,
+        "max_active_per_address": 1,
+        "max_case_duration_seconds": 7200,
+        "outstanding_bond_liabilities": 160,
+        "outstanding_chooser_liabilities": 25,
+        "outstanding_divider_liabilities": 135,
+        "reclaimed_case_count": 2,
         "synthetic_units_only": true,
         "total_bonds_in": 160,
-        "total_held": 60,
-        "total_paid_out": 100
+        "total_case_count": 2,
+        "total_held": 160,
+        "total_paid_out": 0
+      }
+    },
+    "case3_after_clean_audit": {
+      "active_slot_index": 0,
+      "assets": [
+        {
+          "asset_id": "analytics_dash",
+          "expected_sha256": "sha256:311ca7b047bb8de6754baae89891c38e4c1d269c80f81e8a5acdf33cb4b59d8d",
+          "url": "https://raw.githubusercontent.com/JWattjr/semantic-cut-and-choose/62ab3e2b0ea8e50a112a38736f98414c38c608ac/fixtures/c1_analytics_dash.txt"
+        },
+        {
+          "asset_id": "public_docs",
+          "expected_sha256": "sha256:82af80efd89af96b75af1aa263dfc98b43db2d042120ea92597bf91980dab8d7",
+          "url": "https://raw.githubusercontent.com/JWattjr/semantic-cut-and-choose/62ab3e2b0ea8e50a112a38736f98414c38c608ac/fixtures/c1_public_docs.txt"
+        }
+      ],
+      "attempts_used": 1,
+      "audit_history": [
+        {
+          "attempt": 1,
+          "audit_mode": "JUDGED",
+          "case_id": "CASE-003",
+          "overall_status": "VIABLE",
+          "partition_digest": "sha256:941301fcea91cbdf137ae0a7d34ed86f35ddc02b03ac579f5aceffc2eead0803",
+          "per_rule": [
+            {
+              "rule_id": "R1_NO_DEPENDENCY_SEVERANCE",
+              "severed_assets": [],
+              "status": "VIABLE"
+            }
+          ],
+          "snapshot_digest": "sha256:9827d1db3f40d09f935c57c88d20e42e880a1ecdead2cc6a24721df515e0d262",
+          "sources": [
+            {
+              "asset_id": "analytics_dash",
+              "available": true,
+              "expected_sha256": "sha256:311ca7b047bb8de6754baae89891c38e4c1d269c80f81e8a5acdf33cb4b59d8d",
+              "fetched_sha256": "sha256:311ca7b047bb8de6754baae89891c38e4c1d269c80f81e8a5acdf33cb4b59d8d",
+              "raw_bytes": 301,
+              "status": "VERIFIED",
+              "url": "https://raw.githubusercontent.com/JWattjr/semantic-cut-and-choose/62ab3e2b0ea8e50a112a38736f98414c38c608ac/fixtures/c1_analytics_dash.txt"
+            },
+            {
+              "asset_id": "public_docs",
+              "available": true,
+              "expected_sha256": "sha256:82af80efd89af96b75af1aa263dfc98b43db2d042120ea92597bf91980dab8d7",
+              "fetched_sha256": "sha256:82af80efd89af96b75af1aa263dfc98b43db2d042120ea92597bf91980dab8d7",
+              "raw_bytes": 282,
+              "status": "VERIFIED",
+              "url": "https://raw.githubusercontent.com/JWattjr/semantic-cut-and-choose/62ab3e2b0ea8e50a112a38736f98414c38c608ac/fixtures/c1_public_docs.txt"
+            }
+          ]
+        }
+      ],
+      "bond_units": 40,
+      "case_id": "CASE-003",
+      "choose_deadline_iso": "2026-12-10T17:45:10Z",
+      "chooser": "0x82ba928ddfcafa7341909a5d4924d745f2495fd7",
+      "chooser_slash_award": 0,
+      "chooser_withdrawn": false,
+      "chosen_bundle": "",
+      "current_partition": {
+        "attempt": 1,
+        "bundle_a": [
+          "analytics_dash"
+        ],
+        "bundle_b": [
+          "public_docs"
+        ],
+        "partition_digest": "sha256:941301fcea91cbdf137ae0a7d34ed86f35ddc02b03ac579f5aceffc2eead0803"
+      },
+      "cut_deadline_iso": "2026-12-10T17:44:00Z",
+      "divider": "0x4df1d7ec1988d1a1bbdf6ab78bfbbe7452d0bdc4",
+      "divider_bond_remaining": 40,
+      "divider_withdrawn": false,
+      "estate_digest": "sha256:94b2029651db2acec3430d650b7dbdf273fd970b628d4f3634a5ce26784b7158",
+      "estate_title": "Timeout Default Verification Estate",
+      "max_attempts": 2,
+      "ownership": {},
+      "rules": [
+        {
+          "description": "If any asset specification explicitly declares a mandatory operational dependency on another listed estate asset, both assets must be placed in the same bundle. Splitting them across Bundle A and Bundle B is a VIOLATION. If any asset specification states dependencies are TBD or undetermined, return UNCLEAR.",
+          "rule_id": "R1_NO_DEPENDENCY_SEVERANCE"
+        }
+      ],
+      "slash_bps": 2500,
+      "slot_released": false,
+      "status": "CHOOSE_OPEN"
+    },
+    "before_delayed_withdrawals": {
+      "accounting": {
+        "active_case_count": 0,
+        "conserved": true,
+        "max_active_cases": 2,
+        "max_active_per_address": 1,
+        "max_case_duration_seconds": 7200,
+        "outstanding_bond_liabilities": 200,
+        "outstanding_chooser_liabilities": 25,
+        "outstanding_divider_liabilities": 175,
+        "reclaimed_case_count": 3,
+        "synthetic_units_only": true,
+        "total_bonds_in": 200,
+        "total_case_count": 3,
+        "total_held": 200,
+        "total_paid_out": 0
+      },
+      "case1_ownership": {
+        "case_id": "CASE-001",
+        "chosen_bundle": "A",
+        "ownership": {
+          "analytics_dash": "0x10893959699de747d5e4e8c68c62138d2e36234d",
+          "api_server": "0xc5391e56c1202056fbe5b9b4883bd2bdf1d5511b",
+          "auth_keys": "0xc5391e56c1202056fbe5b9b4883bd2bdf1d5511b",
+          "public_docs": "0x10893959699de747d5e4e8c68c62138d2e36234d"
+        },
+        "slot_released": true,
+        "status": "SETTLED"
+      },
+      "case1_audits": [
+        {
+          "attempt": 1,
+          "audit_mode": "JUDGED",
+          "case_id": "CASE-001",
+          "overall_status": "VIOLATION",
+          "partition_digest": "sha256:50700b779a0c17a412e1b389fee3649faf1af825044b72fc21f18f706b9eb7c3",
+          "per_rule": [
+            {
+              "rule_id": "R1_NO_DEPENDENCY_SEVERANCE",
+              "severed_assets": [
+                "api_server",
+                "auth_keys"
+              ],
+              "status": "VIOLATION"
+            }
+          ],
+          "snapshot_digest": "sha256:d179c3b5810996e94ca01bb1e9c66354e027ad3d1511b9723966b114a55dff4b",
+          "sources": [
+            {
+              "asset_id": "analytics_dash",
+              "available": true,
+              "expected_sha256": "sha256:311ca7b047bb8de6754baae89891c38e4c1d269c80f81e8a5acdf33cb4b59d8d",
+              "fetched_sha256": "sha256:311ca7b047bb8de6754baae89891c38e4c1d269c80f81e8a5acdf33cb4b59d8d",
+              "raw_bytes": 301,
+              "status": "VERIFIED",
+              "url": "https://raw.githubusercontent.com/JWattjr/semantic-cut-and-choose/62ab3e2b0ea8e50a112a38736f98414c38c608ac/fixtures/c1_analytics_dash.txt"
+            },
+            {
+              "asset_id": "api_server",
+              "available": true,
+              "expected_sha256": "sha256:7eac0039c8e60a5968745a70da08ed3463c8fe2e822ed2c6b82f345279b75beb",
+              "fetched_sha256": "sha256:7eac0039c8e60a5968745a70da08ed3463c8fe2e822ed2c6b82f345279b75beb",
+              "raw_bytes": 364,
+              "status": "VERIFIED",
+              "url": "https://raw.githubusercontent.com/JWattjr/semantic-cut-and-choose/62ab3e2b0ea8e50a112a38736f98414c38c608ac/fixtures/c1_api_server.txt"
+            },
+            {
+              "asset_id": "auth_keys",
+              "available": true,
+              "expected_sha256": "sha256:32d5a492e45f802418ce3fce2ec655ff1b36166c26c21f56f208a5979dfd8c81",
+              "fetched_sha256": "sha256:32d5a492e45f802418ce3fce2ec655ff1b36166c26c21f56f208a5979dfd8c81",
+              "raw_bytes": 369,
+              "status": "VERIFIED",
+              "url": "https://raw.githubusercontent.com/JWattjr/semantic-cut-and-choose/62ab3e2b0ea8e50a112a38736f98414c38c608ac/fixtures/c1_auth_keys.txt"
+            },
+            {
+              "asset_id": "public_docs",
+              "available": true,
+              "expected_sha256": "sha256:82af80efd89af96b75af1aa263dfc98b43db2d042120ea92597bf91980dab8d7",
+              "fetched_sha256": "sha256:82af80efd89af96b75af1aa263dfc98b43db2d042120ea92597bf91980dab8d7",
+              "raw_bytes": 282,
+              "status": "VERIFIED",
+              "url": "https://raw.githubusercontent.com/JWattjr/semantic-cut-and-choose/62ab3e2b0ea8e50a112a38736f98414c38c608ac/fixtures/c1_public_docs.txt"
+            }
+          ]
+        },
+        {
+          "attempt": 2,
+          "audit_mode": "JUDGED",
+          "case_id": "CASE-001",
+          "overall_status": "VIABLE",
+          "partition_digest": "sha256:8407fef164a57142a977ceabb8a7d5883f59b607a38c8cff9298f6dea5ca42a3",
+          "per_rule": [
+            {
+              "rule_id": "R1_NO_DEPENDENCY_SEVERANCE",
+              "severed_assets": [],
+              "status": "VIABLE"
+            }
+          ],
+          "snapshot_digest": "sha256:e55e8f2522da40f7e4ccb88826a9a24de0bd3155e2e46dc5376662527e725f27",
+          "sources": [
+            {
+              "asset_id": "analytics_dash",
+              "available": true,
+              "expected_sha256": "sha256:311ca7b047bb8de6754baae89891c38e4c1d269c80f81e8a5acdf33cb4b59d8d",
+              "fetched_sha256": "sha256:311ca7b047bb8de6754baae89891c38e4c1d269c80f81e8a5acdf33cb4b59d8d",
+              "raw_bytes": 301,
+              "status": "VERIFIED",
+              "url": "https://raw.githubusercontent.com/JWattjr/semantic-cut-and-choose/62ab3e2b0ea8e50a112a38736f98414c38c608ac/fixtures/c1_analytics_dash.txt"
+            },
+            {
+              "asset_id": "api_server",
+              "available": true,
+              "expected_sha256": "sha256:7eac0039c8e60a5968745a70da08ed3463c8fe2e822ed2c6b82f345279b75beb",
+              "fetched_sha256": "sha256:7eac0039c8e60a5968745a70da08ed3463c8fe2e822ed2c6b82f345279b75beb",
+              "raw_bytes": 364,
+              "status": "VERIFIED",
+              "url": "https://raw.githubusercontent.com/JWattjr/semantic-cut-and-choose/62ab3e2b0ea8e50a112a38736f98414c38c608ac/fixtures/c1_api_server.txt"
+            },
+            {
+              "asset_id": "auth_keys",
+              "available": true,
+              "expected_sha256": "sha256:32d5a492e45f802418ce3fce2ec655ff1b36166c26c21f56f208a5979dfd8c81",
+              "fetched_sha256": "sha256:32d5a492e45f802418ce3fce2ec655ff1b36166c26c21f56f208a5979dfd8c81",
+              "raw_bytes": 369,
+              "status": "VERIFIED",
+              "url": "https://raw.githubusercontent.com/JWattjr/semantic-cut-and-choose/62ab3e2b0ea8e50a112a38736f98414c38c608ac/fixtures/c1_auth_keys.txt"
+            },
+            {
+              "asset_id": "public_docs",
+              "available": true,
+              "expected_sha256": "sha256:82af80efd89af96b75af1aa263dfc98b43db2d042120ea92597bf91980dab8d7",
+              "fetched_sha256": "sha256:82af80efd89af96b75af1aa263dfc98b43db2d042120ea92597bf91980dab8d7",
+              "raw_bytes": 282,
+              "status": "VERIFIED",
+              "url": "https://raw.githubusercontent.com/JWattjr/semantic-cut-and-choose/62ab3e2b0ea8e50a112a38736f98414c38c608ac/fixtures/c1_public_docs.txt"
+            }
+          ]
+        }
+      ],
+      "case3_ownership": {
+        "case_id": "CASE-003",
+        "chosen_bundle": "A",
+        "ownership": {
+          "analytics_dash": "0x82ba928ddfcafa7341909a5d4924d745f2495fd7",
+          "public_docs": "0x4df1d7ec1988d1a1bbdf6ab78bfbbe7452d0bdc4"
+        },
+        "slot_released": true,
+        "status": "SETTLED_DEFAULT"
+      }
+    },
+    "final": {
+      "active_cases": [],
+      "accounting": {
+        "active_case_count": 0,
+        "conserved": true,
+        "max_active_cases": 2,
+        "max_active_per_address": 1,
+        "max_case_duration_seconds": 7200,
+        "outstanding_bond_liabilities": 0,
+        "outstanding_chooser_liabilities": 0,
+        "outstanding_divider_liabilities": 0,
+        "reclaimed_case_count": 3,
+        "synthetic_units_only": true,
+        "total_bonds_in": 200,
+        "total_case_count": 3,
+        "total_held": 0,
+        "total_paid_out": 200
       },
       "case1": {
+        "active_slot_index": 0,
         "assets": [
           {
             "asset_id": "analytics_dash",
             "expected_sha256": "sha256:311ca7b047bb8de6754baae89891c38e4c1d269c80f81e8a5acdf33cb4b59d8d",
-            "url": "https://raw.githubusercontent.com/JWattjr/semantic-cut-and-choose/c75068c66f4184ced5150979f01aa0a3c24e8770/fixtures/c1_analytics_dash.txt"
+            "url": "https://raw.githubusercontent.com/JWattjr/semantic-cut-and-choose/62ab3e2b0ea8e50a112a38736f98414c38c608ac/fixtures/c1_analytics_dash.txt"
           },
           {
             "asset_id": "api_server",
             "expected_sha256": "sha256:7eac0039c8e60a5968745a70da08ed3463c8fe2e822ed2c6b82f345279b75beb",
-            "url": "https://raw.githubusercontent.com/JWattjr/semantic-cut-and-choose/c75068c66f4184ced5150979f01aa0a3c24e8770/fixtures/c1_api_server.txt"
+            "url": "https://raw.githubusercontent.com/JWattjr/semantic-cut-and-choose/62ab3e2b0ea8e50a112a38736f98414c38c608ac/fixtures/c1_api_server.txt"
           },
           {
             "asset_id": "auth_keys",
             "expected_sha256": "sha256:32d5a492e45f802418ce3fce2ec655ff1b36166c26c21f56f208a5979dfd8c81",
-            "url": "https://raw.githubusercontent.com/JWattjr/semantic-cut-and-choose/c75068c66f4184ced5150979f01aa0a3c24e8770/fixtures/c1_auth_keys.txt"
+            "url": "https://raw.githubusercontent.com/JWattjr/semantic-cut-and-choose/62ab3e2b0ea8e50a112a38736f98414c38c608ac/fixtures/c1_auth_keys.txt"
           },
           {
             "asset_id": "public_docs",
             "expected_sha256": "sha256:82af80efd89af96b75af1aa263dfc98b43db2d042120ea92597bf91980dab8d7",
-            "url": "https://raw.githubusercontent.com/JWattjr/semantic-cut-and-choose/c75068c66f4184ced5150979f01aa0a3c24e8770/fixtures/c1_public_docs.txt"
+            "url": "https://raw.githubusercontent.com/JWattjr/semantic-cut-and-choose/62ab3e2b0ea8e50a112a38736f98414c38c608ac/fixtures/c1_public_docs.txt"
           }
         ],
         "attempts_used": 2,
@@ -1120,7 +1900,7 @@
                 "status": "VIOLATION"
               }
             ],
-            "snapshot_digest": "sha256:6404947e1ce1701ff9a606f71874ff21ce8a42dc6577be842ada23d6aa017c93",
+            "snapshot_digest": "sha256:d179c3b5810996e94ca01bb1e9c66354e027ad3d1511b9723966b114a55dff4b",
             "sources": [
               {
                 "asset_id": "analytics_dash",
@@ -1129,7 +1909,7 @@
                 "fetched_sha256": "sha256:311ca7b047bb8de6754baae89891c38e4c1d269c80f81e8a5acdf33cb4b59d8d",
                 "raw_bytes": 301,
                 "status": "VERIFIED",
-                "url": "https://raw.githubusercontent.com/JWattjr/semantic-cut-and-choose/c75068c66f4184ced5150979f01aa0a3c24e8770/fixtures/c1_analytics_dash.txt"
+                "url": "https://raw.githubusercontent.com/JWattjr/semantic-cut-and-choose/62ab3e2b0ea8e50a112a38736f98414c38c608ac/fixtures/c1_analytics_dash.txt"
               },
               {
                 "asset_id": "api_server",
@@ -1138,7 +1918,7 @@
                 "fetched_sha256": "sha256:7eac0039c8e60a5968745a70da08ed3463c8fe2e822ed2c6b82f345279b75beb",
                 "raw_bytes": 364,
                 "status": "VERIFIED",
-                "url": "https://raw.githubusercontent.com/JWattjr/semantic-cut-and-choose/c75068c66f4184ced5150979f01aa0a3c24e8770/fixtures/c1_api_server.txt"
+                "url": "https://raw.githubusercontent.com/JWattjr/semantic-cut-and-choose/62ab3e2b0ea8e50a112a38736f98414c38c608ac/fixtures/c1_api_server.txt"
               },
               {
                 "asset_id": "auth_keys",
@@ -1147,7 +1927,7 @@
                 "fetched_sha256": "sha256:32d5a492e45f802418ce3fce2ec655ff1b36166c26c21f56f208a5979dfd8c81",
                 "raw_bytes": 369,
                 "status": "VERIFIED",
-                "url": "https://raw.githubusercontent.com/JWattjr/semantic-cut-and-choose/c75068c66f4184ced5150979f01aa0a3c24e8770/fixtures/c1_auth_keys.txt"
+                "url": "https://raw.githubusercontent.com/JWattjr/semantic-cut-and-choose/62ab3e2b0ea8e50a112a38736f98414c38c608ac/fixtures/c1_auth_keys.txt"
               },
               {
                 "asset_id": "public_docs",
@@ -1156,7 +1936,7 @@
                 "fetched_sha256": "sha256:82af80efd89af96b75af1aa263dfc98b43db2d042120ea92597bf91980dab8d7",
                 "raw_bytes": 282,
                 "status": "VERIFIED",
-                "url": "https://raw.githubusercontent.com/JWattjr/semantic-cut-and-choose/c75068c66f4184ced5150979f01aa0a3c24e8770/fixtures/c1_public_docs.txt"
+                "url": "https://raw.githubusercontent.com/JWattjr/semantic-cut-and-choose/62ab3e2b0ea8e50a112a38736f98414c38c608ac/fixtures/c1_public_docs.txt"
               }
             ]
           },
@@ -1173,7 +1953,7 @@
                 "status": "VIABLE"
               }
             ],
-            "snapshot_digest": "sha256:c83fdf4e1484e2e46d82b05645ddb45ce12edc336cbcd2604fb873b3f9ab619f",
+            "snapshot_digest": "sha256:e55e8f2522da40f7e4ccb88826a9a24de0bd3155e2e46dc5376662527e725f27",
             "sources": [
               {
                 "asset_id": "analytics_dash",
@@ -1182,7 +1962,7 @@
                 "fetched_sha256": "sha256:311ca7b047bb8de6754baae89891c38e4c1d269c80f81e8a5acdf33cb4b59d8d",
                 "raw_bytes": 301,
                 "status": "VERIFIED",
-                "url": "https://raw.githubusercontent.com/JWattjr/semantic-cut-and-choose/c75068c66f4184ced5150979f01aa0a3c24e8770/fixtures/c1_analytics_dash.txt"
+                "url": "https://raw.githubusercontent.com/JWattjr/semantic-cut-and-choose/62ab3e2b0ea8e50a112a38736f98414c38c608ac/fixtures/c1_analytics_dash.txt"
               },
               {
                 "asset_id": "api_server",
@@ -1191,7 +1971,7 @@
                 "fetched_sha256": "sha256:7eac0039c8e60a5968745a70da08ed3463c8fe2e822ed2c6b82f345279b75beb",
                 "raw_bytes": 364,
                 "status": "VERIFIED",
-                "url": "https://raw.githubusercontent.com/JWattjr/semantic-cut-and-choose/c75068c66f4184ced5150979f01aa0a3c24e8770/fixtures/c1_api_server.txt"
+                "url": "https://raw.githubusercontent.com/JWattjr/semantic-cut-and-choose/62ab3e2b0ea8e50a112a38736f98414c38c608ac/fixtures/c1_api_server.txt"
               },
               {
                 "asset_id": "auth_keys",
@@ -1200,7 +1980,7 @@
                 "fetched_sha256": "sha256:32d5a492e45f802418ce3fce2ec655ff1b36166c26c21f56f208a5979dfd8c81",
                 "raw_bytes": 369,
                 "status": "VERIFIED",
-                "url": "https://raw.githubusercontent.com/JWattjr/semantic-cut-and-choose/c75068c66f4184ced5150979f01aa0a3c24e8770/fixtures/c1_auth_keys.txt"
+                "url": "https://raw.githubusercontent.com/JWattjr/semantic-cut-and-choose/62ab3e2b0ea8e50a112a38736f98414c38c608ac/fixtures/c1_auth_keys.txt"
               },
               {
                 "asset_id": "public_docs",
@@ -1209,15 +1989,15 @@
                 "fetched_sha256": "sha256:82af80efd89af96b75af1aa263dfc98b43db2d042120ea92597bf91980dab8d7",
                 "raw_bytes": 282,
                 "status": "VERIFIED",
-                "url": "https://raw.githubusercontent.com/JWattjr/semantic-cut-and-choose/c75068c66f4184ced5150979f01aa0a3c24e8770/fixtures/c1_public_docs.txt"
+                "url": "https://raw.githubusercontent.com/JWattjr/semantic-cut-and-choose/62ab3e2b0ea8e50a112a38736f98414c38c608ac/fixtures/c1_public_docs.txt"
               }
             ]
           }
         ],
         "bond_units": 100,
         "case_id": "CASE-001",
-        "choose_deadline_iso": "2026-12-10T15:39:42Z",
-        "chooser": "0x9b577c67f12e3ff4fe2b0e9a6a6773c727936629",
+        "choose_deadline_iso": "2026-12-10T18:26:30Z",
+        "chooser": "0xc5391e56c1202056fbe5b9b4883bd2bdf1d5511b",
         "chooser_slash_award": 25,
         "chooser_withdrawn": true,
         "chosen_bundle": "A",
@@ -1233,17 +2013,18 @@
           ],
           "partition_digest": "sha256:8407fef164a57142a977ceabb8a7d5883f59b607a38c8cff9298f6dea5ca42a3"
         },
-        "cut_deadline_iso": "2026-12-10T15:19:42Z",
-        "divider": "0x483814a6368e3272ace88e332ee3037d46ec9477",
+        "cut_deadline_iso": "2026-12-10T18:06:30Z",
+        "divider": "0x10893959699de747d5e4e8c68c62138d2e36234d",
         "divider_bond_remaining": 75,
         "divider_withdrawn": true,
+        "estate_digest": "sha256:c96e245fc46eed5dd7a22c71e09901ca75f4f9acf21372c2e23cb53ea931caae",
         "estate_title": "Joint Cloud Platform Dissolution",
         "max_attempts": 2,
         "ownership": {
-          "analytics_dash": "0x483814a6368e3272ace88e332ee3037d46ec9477",
-          "api_server": "0x9b577c67f12e3ff4fe2b0e9a6a6773c727936629",
-          "auth_keys": "0x9b577c67f12e3ff4fe2b0e9a6a6773c727936629",
-          "public_docs": "0x483814a6368e3272ace88e332ee3037d46ec9477"
+          "analytics_dash": "0x10893959699de747d5e4e8c68c62138d2e36234d",
+          "api_server": "0xc5391e56c1202056fbe5b9b4883bd2bdf1d5511b",
+          "auth_keys": "0xc5391e56c1202056fbe5b9b4883bd2bdf1d5511b",
+          "public_docs": "0x10893959699de747d5e4e8c68c62138d2e36234d"
         },
         "rules": [
           {
@@ -1252,19 +2033,21 @@
           }
         ],
         "slash_bps": 2500,
+        "slot_released": true,
         "status": "SETTLED"
       },
       "case2": {
+        "active_slot_index": 1,
         "assets": [
           {
             "asset_id": "core_node",
             "expected_sha256": "sha256:d0a2ccf7c6258ed762364ff4dbe30de0bb471d99c81ee9dc1e81eed3a33d3e1c",
-            "url": "https://raw.githubusercontent.com/JWattjr/semantic-cut-and-choose/c75068c66f4184ced5150979f01aa0a3c24e8770/fixtures/c2_core_node.txt"
+            "url": "https://raw.githubusercontent.com/JWattjr/semantic-cut-and-choose/62ab3e2b0ea8e50a112a38736f98414c38c608ac/fixtures/c2_core_node.txt"
           },
           {
             "asset_id": "legacy_bridge",
             "expected_sha256": "sha256:d6bac15feacefa27554e412d20fbac6476aff0e7869bf4886b149054367aa6f8",
-            "url": "https://raw.githubusercontent.com/JWattjr/semantic-cut-and-choose/c75068c66f4184ced5150979f01aa0a3c24e8770/fixtures/c2_legacy_bridge_unclear.txt"
+            "url": "https://raw.githubusercontent.com/JWattjr/semantic-cut-and-choose/62ab3e2b0ea8e50a112a38736f98414c38c608ac/fixtures/c2_legacy_bridge_unclear.txt"
           }
         ],
         "attempts_used": 1,
@@ -1282,7 +2065,7 @@
                 "status": "UNCLEAR"
               }
             ],
-            "snapshot_digest": "sha256:77fad86ffd73061a6e988708f376e53e36187bdacc919ce9211a3258b998d5cc",
+            "snapshot_digest": "sha256:a780cbb7e81a3ed1c1a7a6526035e2f8ea9d952899fe88ed557089706470fce2",
             "sources": [
               {
                 "asset_id": "core_node",
@@ -1291,7 +2074,7 @@
                 "fetched_sha256": "sha256:d0a2ccf7c6258ed762364ff4dbe30de0bb471d99c81ee9dc1e81eed3a33d3e1c",
                 "raw_bytes": 157,
                 "status": "VERIFIED",
-                "url": "https://raw.githubusercontent.com/JWattjr/semantic-cut-and-choose/c75068c66f4184ced5150979f01aa0a3c24e8770/fixtures/c2_core_node.txt"
+                "url": "https://raw.githubusercontent.com/JWattjr/semantic-cut-and-choose/62ab3e2b0ea8e50a112a38736f98414c38c608ac/fixtures/c2_core_node.txt"
               },
               {
                 "asset_id": "legacy_bridge",
@@ -1300,15 +2083,15 @@
                 "fetched_sha256": "sha256:d6bac15feacefa27554e412d20fbac6476aff0e7869bf4886b149054367aa6f8",
                 "raw_bytes": 271,
                 "status": "VERIFIED",
-                "url": "https://raw.githubusercontent.com/JWattjr/semantic-cut-and-choose/c75068c66f4184ced5150979f01aa0a3c24e8770/fixtures/c2_legacy_bridge_unclear.txt"
+                "url": "https://raw.githubusercontent.com/JWattjr/semantic-cut-and-choose/62ab3e2b0ea8e50a112a38736f98414c38c608ac/fixtures/c2_legacy_bridge_unclear.txt"
               }
             ]
           }
         ],
         "bond_units": 60,
         "case_id": "CASE-002",
-        "choose_deadline_iso": "2026-12-10T15:39:42Z",
-        "chooser": "0x9b577c67f12e3ff4fe2b0e9a6a6773c727936629",
+        "choose_deadline_iso": "2026-12-10T17:56:30Z",
+        "chooser": "0x870bf99a2fff8759742118e77af32321055f2ac4",
         "chooser_slash_award": 0,
         "chooser_withdrawn": false,
         "chosen_bundle": "",
@@ -1322,10 +2105,11 @@
           ],
           "partition_digest": "sha256:68133e192ed4b7c6fe32bf5b4e8dfc6804767f00655d46b4b91ec01114b98299"
         },
-        "cut_deadline_iso": "2026-12-10T15:19:42Z",
-        "divider": "0x483814a6368e3272ace88e332ee3037d46ec9477",
+        "cut_deadline_iso": "2026-12-10T17:37:20Z",
+        "divider": "0x82bef6bcff38db513d6fd0647e0fa2b0b9bf1ae4",
         "divider_bond_remaining": 60,
-        "divider_withdrawn": false,
+        "divider_withdrawn": true,
+        "estate_digest": "sha256:449a0bdb352fc6e72f6b3c820598235b4f297e0fae0120df606819164a3d9ddb",
         "estate_title": "Legacy Relay Unaudited Dissolution",
         "max_attempts": 2,
         "ownership": {},
@@ -1336,9 +2120,100 @@
           }
         ],
         "slash_bps": 2500,
-        "status": "OPEN"
+        "slot_released": true,
+        "status": "EXPIRED_UNRESOLVED"
+      },
+      "case3": {
+        "active_slot_index": 0,
+        "assets": [
+          {
+            "asset_id": "analytics_dash",
+            "expected_sha256": "sha256:311ca7b047bb8de6754baae89891c38e4c1d269c80f81e8a5acdf33cb4b59d8d",
+            "url": "https://raw.githubusercontent.com/JWattjr/semantic-cut-and-choose/62ab3e2b0ea8e50a112a38736f98414c38c608ac/fixtures/c1_analytics_dash.txt"
+          },
+          {
+            "asset_id": "public_docs",
+            "expected_sha256": "sha256:82af80efd89af96b75af1aa263dfc98b43db2d042120ea92597bf91980dab8d7",
+            "url": "https://raw.githubusercontent.com/JWattjr/semantic-cut-and-choose/62ab3e2b0ea8e50a112a38736f98414c38c608ac/fixtures/c1_public_docs.txt"
+          }
+        ],
+        "attempts_used": 1,
+        "audit_history": [
+          {
+            "attempt": 1,
+            "audit_mode": "JUDGED",
+            "case_id": "CASE-003",
+            "overall_status": "VIABLE",
+            "partition_digest": "sha256:941301fcea91cbdf137ae0a7d34ed86f35ddc02b03ac579f5aceffc2eead0803",
+            "per_rule": [
+              {
+                "rule_id": "R1_NO_DEPENDENCY_SEVERANCE",
+                "severed_assets": [],
+                "status": "VIABLE"
+              }
+            ],
+            "snapshot_digest": "sha256:9827d1db3f40d09f935c57c88d20e42e880a1ecdead2cc6a24721df515e0d262",
+            "sources": [
+              {
+                "asset_id": "analytics_dash",
+                "available": true,
+                "expected_sha256": "sha256:311ca7b047bb8de6754baae89891c38e4c1d269c80f81e8a5acdf33cb4b59d8d",
+                "fetched_sha256": "sha256:311ca7b047bb8de6754baae89891c38e4c1d269c80f81e8a5acdf33cb4b59d8d",
+                "raw_bytes": 301,
+                "status": "VERIFIED",
+                "url": "https://raw.githubusercontent.com/JWattjr/semantic-cut-and-choose/62ab3e2b0ea8e50a112a38736f98414c38c608ac/fixtures/c1_analytics_dash.txt"
+              },
+              {
+                "asset_id": "public_docs",
+                "available": true,
+                "expected_sha256": "sha256:82af80efd89af96b75af1aa263dfc98b43db2d042120ea92597bf91980dab8d7",
+                "fetched_sha256": "sha256:82af80efd89af96b75af1aa263dfc98b43db2d042120ea92597bf91980dab8d7",
+                "raw_bytes": 282,
+                "status": "VERIFIED",
+                "url": "https://raw.githubusercontent.com/JWattjr/semantic-cut-and-choose/62ab3e2b0ea8e50a112a38736f98414c38c608ac/fixtures/c1_public_docs.txt"
+              }
+            ]
+          }
+        ],
+        "bond_units": 40,
+        "case_id": "CASE-003",
+        "choose_deadline_iso": "2026-12-10T17:45:10Z",
+        "chooser": "0x82ba928ddfcafa7341909a5d4924d745f2495fd7",
+        "chooser_slash_award": 0,
+        "chooser_withdrawn": false,
+        "chosen_bundle": "A",
+        "current_partition": {
+          "attempt": 1,
+          "bundle_a": [
+            "analytics_dash"
+          ],
+          "bundle_b": [
+            "public_docs"
+          ],
+          "partition_digest": "sha256:941301fcea91cbdf137ae0a7d34ed86f35ddc02b03ac579f5aceffc2eead0803"
+        },
+        "cut_deadline_iso": "2026-12-10T17:44:00Z",
+        "divider": "0x4df1d7ec1988d1a1bbdf6ab78bfbbe7452d0bdc4",
+        "divider_bond_remaining": 40,
+        "divider_withdrawn": true,
+        "estate_digest": "sha256:94b2029651db2acec3430d650b7dbdf273fd970b628d4f3634a5ce26784b7158",
+        "estate_title": "Timeout Default Verification Estate",
+        "max_attempts": 2,
+        "ownership": {
+          "analytics_dash": "0x82ba928ddfcafa7341909a5d4924d745f2495fd7",
+          "public_docs": "0x4df1d7ec1988d1a1bbdf6ab78bfbbe7452d0bdc4"
+        },
+        "rules": [
+          {
+            "description": "If any asset specification explicitly declares a mandatory operational dependency on another listed estate asset, both assets must be placed in the same bundle. Splitting them across Bundle A and Bundle B is a VIOLATION. If any asset specification states dependencies are TBD or undetermined, return UNCLEAR.",
+            "rule_id": "R1_NO_DEPENDENCY_SEVERANCE"
+          }
+        ],
+        "slash_bps": 2500,
+        "slot_released": true,
+        "status": "SETTLED_DEFAULT"
       }
     }
   },
-  "completed_at_utc": "2026-12-10T14:55:40.155895+00:00"
+  "completed_at_utc": "2026-12-10T17:51:26.843611+00:00"
 }

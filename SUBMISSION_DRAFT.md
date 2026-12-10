@@ -1,28 +1,32 @@
-# GenLayer Builder Portal Submission Draft — SemanticCutAndChoose
+# GenLayer Builder Portal Submission Draft — SemanticCutAndChoose (v2)
 
-> Draft only — not submitted to the Portal. Verify all links while logged out before submission.
+> Draft only — not submitted to the Portal. Leave final Portal submission for manual review.
 
-## Portal Note (887 characters — under 1,000-char limit)
+## Portal Note (921 characters — under 1,000-char limit)
 
-Two-party Cut-and-Choose dissolution for indivisible assets gated by a semantic non-severance audit. The Divider posts a synthetic bond and proposes a disjoint split (Bundle A, Bundle B); GenLayer validators independently fetch SHA-256-pinned HTTPS specs and judge frozen non-severance rules with exact canonical consensus over every stored field, including a deterministic cross-bundle severed_assets check. Live on StudioNet (0x8FE78CAE...74EA): a poisoned split separating api_server and auth_keys finalized as VIOLATION, slashed 25 units to the Chooser, and blocked selection; a clean revision finalized VIABLE, letting the Chooser pick Bundle A for 100% disjoint ownership; an ambiguous spec failed closed as UNCLEAR (blocking choice), alongside 7 finalized expected-failure guard proofs. Uses synthetic bond units and ownership receipts only, not native GEN custody or legal title.
+Two-party Cut-and-Choose dissolution for indivisible assets with digest-bound mutual admission, reusable active slots, semantic non-severance auditing, and O(1) liability accounting. Chooser pre-approval of the exact estate digest prevents unilateral slot consumption; global, per-address, and duration caps govern active slots, which reclaim on termination while preserving history and delayed withdrawals. Validators fetch SHA-256-pinned HTTPS specs and verify non-severance with exact canonical consensus and cross-bundle severed_assets checks. Live on StudioNet (0x72cC437c...bBF1, cap 2, per-addr 1): blocked unilateral open, per-address cap, and full capacity; poisoned split slashed 25 units; clean revision settled ownership; UNCLEAR blocked choice before permissionless expiry freed the slot; Pair 3 recovered the slot and finalized via default_assign; all 200 units withdrew (9 expected failures). Synthetic units only; choice gives first pick and timeout ensures liveness, not universal envy-freeness.
 
 ## Evidence List
 
-1. **GenLayer Explorer Contract (separate entry — select "GenLayer Explorer Contract"):**
-   `https://explorer-studio.genlayer.com/address/0x8FE78CAE53C0b2Ab29d1A5547272e0C1a5B074EA`
+1. **GenLayer Explorer Contract (separate entry — select type "GenLayer Explorer Contract"):**
+   `https://explorer-studio.genlayer.com/address/0x72cC437c903d5b5aC4e2413075cD322e58aBbBF1`
 2. **Public GitHub Repository:**
    `https://github.com/JWattjr/semantic-cut-and-choose`
-3. **Contract File Pinned to Deployed Commit (`c75068c`):**
-   `https://github.com/JWattjr/semantic-cut-and-choose/blob/c75068c66f4184ced5150979f01aa0a3c24e8770/contracts/semantic_cut_and_choose.py`
-4. **Release Manifest (all 21 txs, votes, expected-failure labels, readbacks):**
+3. **Contract File Pinned to Deployed Commit (`62ab3e2`):**
+   `https://github.com/JWattjr/semantic-cut-and-choose/blob/62ab3e2b0ea8e50a112a38736f98414c38c608ac/contracts/semantic_cut_and_choose.py`
+4. **Release Manifest (all 32 v2 txs, votes, expected-failure labels, O(1) accounting readbacks):**
    `https://github.com/JWattjr/semantic-cut-and-choose/blob/main/deployments/studionet-release.json`
-5. **Key StudioNet Transaction Links:**
-   * Deploy (`FINALIZED + SUCCESS`): `https://explorer-studio.genlayer.com/tx/0xd97f738b47eebebaef7209739ca7cd8ce41379670a2a53a360036b947bb10bb6`
-   * Case 1 Poisoned-Cut Audit (`VIOLATION` + 25-unit slash, `FINALIZED + SUCCESS`): `https://explorer-studio.genlayer.com/tx/0xd8549f7dc8419c0d476b70fbd756776bfca4ce705307cceedf45f848918d59b6`
-   * Case 1 Clean-Cut Audit (`VIABLE`, `FINALIZED + SUCCESS`): `https://explorer-studio.genlayer.com/tx/0x9b9d5faab696e4bf9ae8ce552ee61c1e829184d5fb2236152960a141507d8998`
-   * Case 1 Chooser Picks Bundle A (`SETTLED`, `FINALIZED + SUCCESS`): `https://explorer-studio.genlayer.com/tx/0x2df1055018c457f12f041b8bb80147fe63e681782dddd0c1320d0899f9962cbe`
-   * Case 2 Ambiguous Spec Audit (`UNCLEAR` fail-closed, `FINALIZED + SUCCESS`): `https://explorer-studio.genlayer.com/tx/0x72970c5e43169154eba3a5f8dc82294a69bb52a7c3fa2a3fb7aa077c3617e750`
-   * Expected Failure — Overlapping Partition Blocked (`FINALIZED + ERROR`): `https://explorer-studio.genlayer.com/tx/0x3afb2fd8d81e4c586a57120365b58cdd98e1eff35fa5d403aebf74d6a8bc3e12`
-   * Expected Failure — Premature Choose Blocked (`FINALIZED + ERROR`): `https://explorer-studio.genlayer.com/tx/0x1b9477a7aa20256d75d6d8b033a8c6ad39a07661a298c3a530e5a97555bf6bf8`
-   * Expected Failure — Choose Blocked After `UNCLEAR` (`FINALIZED + ERROR`): `https://explorer-studio.genlayer.com/tx/0x94a9f7a774e2e7f85da95200d66de6c36943125b7da2c50b69e9b012a3ed86c4`
-   * Expected Failure — Replay Withdraw Blocked (`FINALIZED + ERROR`): `https://explorer-studio.genlayer.com/tx/0xc3baa848d2ed4ea37219c787257cc642877ebafa577d52ed85a4889a04bb4685`
+5. **Key Fresh StudioNet v2 Transaction Links:**
+   * Deploy `SemanticCutAndChoose(2, 1, 7200)` (`FINALIZED + SUCCESS`): `https://explorer-studio.genlayer.com/tx/0x8763738a9ce53b0eaa2c679ead8eef7e8f6e087e6281feafecbb7fa672aa4719`
+   * Expected Failure — Unilateral Open Blocked, 0 Slots Consumed (`FINALIZED + ERROR`): `https://explorer-studio.genlayer.com/tx/0xc8e01f621d36d3512fcbf3f43ab1aa5465d465027552de02b786f338d4dbb561`
+   * Expected Failure — Per-Address Cap (`1 < 2`) Blocked (`FINALIZED + ERROR`): `https://explorer-studio.genlayer.com/tx/0xc573de9e240addc2f8ae9fa8c5a1b00d34bd6ad5c67ff793d068c5165384971b`
+   * Expected Failure — Global Capacity Full (`2/2`) Blocked (`FINALIZED + ERROR`): `https://explorer-studio.genlayer.com/tx/0x177e454204dd353c5e765730e99113f338a54567c82a769afb34a5b95e5a6aeb`
+   * Case 1 Poisoned-Cut Audit (`VIOLATION` + 25-unit slash, `FINALIZED + SUCCESS`): `https://explorer-studio.genlayer.com/tx/0xdca1a67e4c1e07b076894f1567dad85d7f8cc9518f39df74a37298209f3418e9`
+   * Case 1 Clean-Cut Audit (`VIABLE`, `FINALIZED + SUCCESS`): `https://explorer-studio.genlayer.com/tx/0x6189c94345918e92b09f6c776615de20870dfb6c43ce487b633ab089eb3284b2`
+   * Case 1 Chooser Picks Bundle A (`SETTLED` + auto-reclaim while unpaid, `FINALIZED + SUCCESS`): `https://explorer-studio.genlayer.com/tx/0x8b867a10cda7c636a02b3ca820e0cb0df4369dd5316ea7286bdf32095f62b93b`
+   * Case 2 Ambiguous Spec Audit (`UNCLEAR`, 0 slash, `FINALIZED + SUCCESS`): `https://explorer-studio.genlayer.com/tx/0x66213772ae13e3e63db417610b021ee298b0a18109d3ac33af264966d485be1a`
+   * Expected Failure — Choose Blocked After `UNCLEAR` (`FINALIZED + ERROR`): `https://explorer-studio.genlayer.com/tx/0x20102cfa21922f6cad75fa308ee65d4c88b0153167f4c084dc67ce433ea21b4a`
+   * Case 2 Permissionless `expire_case` Reclaims Slot (`FINALIZED + SUCCESS`): `https://explorer-studio.genlayer.com/tx/0x97a918d5f46bd0d486fa9dc28c07fd8fccf893190a7cfd23bbd9ae7d70131f02`
+   * Case 3 Capacity Recovery into Freed Slot (`FINALIZED + SUCCESS`): `https://explorer-studio.genlayer.com/tx/0x5902f733161a70bd2d7b65f72013c808108f0b8694bd662ced4ec90a39fdfc75`
+   * Case 3 Permissionless Timeout `default_assign` (`SETTLED_DEFAULT`, `FINALIZED + SUCCESS`): `https://explorer-studio.genlayer.com/tx/0x238bb58d7480292141d7abd60a9afc4e5a9be0412d1fb484c79f1d9ddc3cd084`
+   * Post-Reclamation Delayed Withdrawals (`75` Divider1, `25` Chooser1) + Replay Blocked (`FINALIZED + ERROR`): `https://explorer-studio.genlayer.com/tx/0x30420a43b549b324ff622640f2ed2671b8a7115a511439ec923c3e933ca605db`, `https://explorer-studio.genlayer.com/tx/0x41828dcd3d862491bd1ad3f851facfeed4110ca8ec1d3ddccbd887b5cd0ac65f`, `https://explorer-studio.genlayer.com/tx/0xd8bacf1fbcbee2e1163ad848be8c93deec3daf55f6512909b44110da891e0c7d`
