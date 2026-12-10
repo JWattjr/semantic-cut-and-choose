@@ -1,0 +1,16 @@
+# Distinctiveness Comparison — SemanticCutAndChoose
+
+This comparison contrasts `SemanticCutAndChoose` against close mechanisms in the builder's portfolio and same-week submission cohort.
+
+| Close Match | What It Judges | Participants & Actions | State Carried Across Interactions | New Invariant Added by `SemanticCutAndChoose` |
+|---|---|---|---|---|
+| **Companion same-week contract: `SemanticConflictVCG`** | Pairwise coexistence between competing sealed-bid proposals (blind to bids) | N symmetric sealed bidders; permissionless pair audits & MWIS+VCG settle | Undirected conflict graph -> MWIS coalition & counterfactual VCG prices | Completely orthogonal shape: `SemanticCutAndChoose` is a 2-party asymmetric Cut-and-Choose dissolution with no bids, no commit-reveal, no conflict graph, and no pricing; it gates a full-set partition with non-severance slashing and Chooser selection. |
+| **`partial-settlement-matcher`** | Consensual discharge of a selected subset of dispute obligations | Both parties explicitly consent to one versioned settlement offer | Subset discharge while unselected obligations remain open | Requires **no mutual agreement on the split**; uses asymmetric Cut-and-Choose over **100% of indivisible assets** where the Chooser's pick enforces envy-freeness once semantic viability clears. |
+| **`final-offer-arbitration`** | Which of 2 sealed monetary offers (X or Y) is closer to frozen evidence | Claimant and Respondent commit/reveal cash figures; code pays winning figure | Single monetary payout and refund | Validators never choose a party or dollar figure; they only audit cross-bundle operational severance of an indivisible asset partition before the Chooser picks `A` or `B`. |
+| **`proposal-consolidation-protocol`** | Whether 2–3 overlapping proposals preserve obligations when merged into 1 scope | Authors and funders consent to merge proposals | Merged deliverable scope and transferred pledges | Performs the inverse operation (envy-free **partitioning** into two disjoint operational estates) with anti-poisoning slashing and anti-stalling timeout assignment. |
+| **`repair-refund-escrow`** | Round 1 defects on a v1 deliverable, then Round 2 defect remedies on v2 | Buyer raises defects; supplier submits repaired deliverable | Defect findings and escrow refund/release | Not a buyer/supplier defect-repair loop on one deliverable; two co-owners partition a multi-asset estate where the Divider's poisoned cut is slashed and a clean cut hands direct selection power to the Chooser. |
+| **`funded-change-order` & `waiver-register`** | Scope impact of an amendment or semantic fit of a one-use breach waiver | Contracting parties amending or waiving obligations | Updated obligation versions or single-use waiver consumption | Does not amend or waive obligations; resolves partnership dissolution via Cut-and-Choose with a deterministic cross-bundle `severed_assets` consensus check. |
+
+## Why GenLayer Consensus Matters
+
+Even though both co-owners confirm the frozen asset list and viability rules up front, they do not agree on a partition and cannot trust each other to judge cross-bundle dependencies honestly: without impartial GenLayer consensus over pinned asset specs, the Divider can poison one bundle by severing coupled assets, or the Chooser can falsely veto fair cuts to stall dissolution indefinitely.
