@@ -1,6 +1,6 @@
 # { "Depends": "py-genlayer:1jb45aa8ynh2a9c9xn3b7qqh8sm5q93hwfp7jqmwsfhh8jpz09h6" }
 
-"""Two-party Cut-and-Choose indivisible asset partition gated by semantic non-severance audit and anti-poisoning slashing."""
+"""Two-party Cut-and-Choose indivisible asset partition with digest-bound mutual admission, reusable active slots, semantic non-severance audit, and O(1) bond accounting."""
 
 from datetime import datetime, timezone
 import hashlib
@@ -10,7 +10,9 @@ import re
 from genlayer import *
 
 
-MAX_CASES = 16
+MAX_ACTIVE_CAP = 16
+MIN_DURATION_SECONDS = 60
+MAX_DURATION_SECONDS = 30 * 86400
 MIN_ASSETS = 2
 MAX_ASSETS = 6
 MIN_RULES = 1
@@ -62,6 +64,12 @@ def _address(value: str, label: str) -> str:
     if not re.fullmatch(r"0x[0-9a-f]{40}", normalized):
         raise gl.vm.UserError(f"[EXPECTED] {label} must be a 20-byte 0x hex address")
     return normalized
+
+
+def _bounded_int(value, label: str, minimum: int, maximum: int) -> int:
+    if type(value) is bool or not isinstance(value, int) or not minimum <= int(value) <= maximum:
+        raise gl.vm.UserError(f"[EXPECTED] {label} must be an integer between {minimum} and {maximum}")
+    return int(value)
 
 
 def _json_input(value: str, label: str, maximum: int = 12000):
@@ -319,8 +327,6 @@ def _normalize_per_rule(raw, snapshot: dict) -> list:
                     raise gl.vm.UserError("[LLM_ERROR] severed_assets contains unknown or duplicate asset_id")
                 seen_assets.add(aid)
                 cleaned.append(aid)
-            # Structural cross-bundle invariant: a severance violation MUST reference
-            # at least one asset in Bundle A and at least one asset in Bundle B.
             if len(cleaned) < 2 or not (seen_assets & set_a) or not (seen_assets & set_b):
                 raise gl.vm.UserError("[LLM_ERROR] violation must cite assets spanning both Bundle A and Bundle B")
             cleaned.sort()
@@ -400,15 +406,43 @@ def _valid_audit_result(raw, snapshot: dict) -> dict:
 
 class SemanticCutAndChoose(gl.Contract):
     owner: Address
-    case_ids: DynArray[str]
+    max_active_cases: u256
+    max_active_per_address: u256
+    max_case_duration_seconds: u256
+    active_case_count: u256
+    total_case_count: u256
+    reclaimed_case_count: u256
+    active_slots: TreeMap[u256, str]
+    active_count_by_address: TreeMap[str, u256]
+    chooser_approvals: TreeMap[str, bool]
     cases: TreeMap[str, str]
     total_bonds_in: u256
     total_paid_out: u256
+    outstanding_divider_liabilities: u256
+    outstanding_chooser_liabilities: u256
 
-    def __init__(self):
+    def __init__(
+        self,
+        max_active_cases: u256,
+        max_active_per_address: u256,
+        max_case_duration_seconds: u256,
+    ):
+        cap = _bounded_int(max_active_cases, "max_active_cases", 1, MAX_ACTIVE_CAP)
+        per_addr = _bounded_int(max_active_per_address, "max_active_per_address", 1, cap)
+        max_dur = _bounded_int(
+            max_case_duration_seconds, "max_case_duration_seconds", MIN_DURATION_SECONDS, MAX_DURATION_SECONDS
+        )
         self.owner = gl.message.sender_address
+        self.max_active_cases = u256(cap)
+        self.max_active_per_address = u256(per_addr)
+        self.max_case_duration_seconds = u256(max_dur)
+        self.active_case_count = u256(0)
+        self.total_case_count = u256(0)
+        self.reclaimed_case_count = u256(0)
         self.total_bonds_in = u256(0)
         self.total_paid_out = u256(0)
+        self.outstanding_divider_liabilities = u256(0)
+        self.outstanding_chooser_liabilities = u256(0)
 
     def _sender(self) -> str:
         return str(gl.message.sender_address).strip().lower()
@@ -420,6 +454,143 @@ class SemanticCutAndChoose(gl.Contract):
         if not isinstance(case_id, str) or case_id not in self.cases:
             raise gl.vm.UserError("[NOT_FOUND] case does not exist")
         return json.loads(self.cases[case_id])
+
+    def _assert_accounting_conserved(self) -> None:
+        bonds_in = int(self.total_bonds_in)
+        paid_out = int(self.total_paid_out)
+        div_liab = int(self.outstanding_divider_liabilities)
+        cho_liab = int(self.outstanding_chooser_liabilities)
+        if bonds_in < paid_out or (bonds_in - paid_out) != (div_liab + cho_liab):
+            raise gl.vm.UserError("[INVARIANT] O(1) bond accounting conservation failed")
+
+    def _estate_payload(
+        self,
+        case_id: str,
+        divider: str,
+        chooser: str,
+        estate_title: str,
+        assets_json: str,
+        rules_json: str,
+        bond_units: u256,
+        slash_bps: u256,
+        cut_deadline_iso: str,
+        choose_deadline_iso: str,
+    ) -> dict:
+        if not isinstance(case_id, str) or not re.fullmatch(r"[A-Za-z0-9_-]{3,40}", case_id):
+            raise gl.vm.UserError("[EXPECTED] invalid case_id format")
+        divider_addr = _address(divider, "divider")
+        chooser_addr = _address(chooser, "chooser")
+        if divider_addr == chooser_addr:
+            raise gl.vm.UserError("[EXPECTED] divider and chooser must be distinct addresses")
+        title = _text(estate_title, "estate_title", MAX_TITLE, 5)
+        assets = _parse_assets(assets_json)
+        rules = _parse_rules(rules_json)
+        bond = _bounded_int(bond_units, "bond_units", 1, MAX_BOND_UNITS)
+        bps = _bounded_int(slash_bps, "slash_bps", 1, MAX_SLASH_BPS)
+        cut_dl = _time_text(cut_deadline_iso, "cut_deadline_iso")
+        choose_dl = _time_text(choose_deadline_iso, "choose_deadline_iso")
+        if not (_time(cut_dl, "cut_deadline") < _time(choose_dl, "choose_deadline")):
+            raise gl.vm.UserError("[EXPECTED] cut_deadline must precede choose_deadline")
+        return {
+            "contract_address": self._contract_address(),
+            "case_id": case_id,
+            "divider": divider_addr,
+            "chooser": chooser_addr,
+            "estate_title": title,
+            "assets": assets,
+            "rules": rules,
+            "bond_units": bond,
+            "slash_bps": bps,
+            "cut_deadline_iso": cut_dl,
+            "choose_deadline_iso": choose_dl,
+        }
+
+    def _allocate_active_slot(self, case_id: str, divider_addr: str, chooser_addr: str) -> int:
+        cap = int(self.max_active_cases)
+        if int(self.active_case_count) >= cap:
+            raise gl.vm.UserError("[LIMIT] active case capacity reached")
+        per_cap = int(self.max_active_per_address)
+        div_count = int(self.active_count_by_address.get(divider_addr, u256(0)))
+        cho_count = int(self.active_count_by_address.get(chooser_addr, u256(0)))
+        if div_count >= per_cap or cho_count >= per_cap:
+            raise gl.vm.UserError("[LIMIT] per-address active case cap reached")
+        slot_index = -1
+        for idx in range(cap):
+            if self.active_slots.get(u256(idx), "") == "":
+                slot_index = idx
+                break
+        if slot_index < 0:
+            raise gl.vm.UserError("[LIMIT] active case capacity reached")
+        self.active_slots[u256(slot_index)] = case_id
+        self.active_case_count += u256(1)
+        self.active_count_by_address[divider_addr] = u256(div_count + 1)
+        self.active_count_by_address[chooser_addr] = u256(cho_count + 1)
+        return slot_index
+
+    def _release_active_slot(self, case: dict) -> None:
+        if case["slot_released"]:
+            return
+        slot_idx = int(case["active_slot_index"])
+        if self.active_slots.get(u256(slot_idx), "") != case["case_id"]:
+            raise gl.vm.UserError("[INVARIANT] active slot ownership mismatch")
+        self.active_slots[u256(slot_idx)] = ""
+        self.active_case_count -= u256(1)
+        self.reclaimed_case_count += u256(1)
+        div_addr = case["divider"]
+        cho_addr = case["chooser"]
+        self.active_count_by_address[div_addr] = u256(int(self.active_count_by_address[div_addr]) - 1)
+        self.active_count_by_address[cho_addr] = u256(int(self.active_count_by_address[cho_addr]) - 1)
+        case["slot_released"] = True
+
+    @gl.public.view
+    def get_estate_digest(
+        self,
+        case_id: str,
+        divider: str,
+        chooser: str,
+        estate_title: str,
+        assets_json: str,
+        rules_json: str,
+        bond_units: u256,
+        slash_bps: u256,
+        cut_deadline_iso: str,
+        choose_deadline_iso: str,
+    ) -> str:
+        payload = self._estate_payload(
+            case_id,
+            divider,
+            chooser,
+            estate_title,
+            assets_json,
+            rules_json,
+            bond_units,
+            slash_bps,
+            cut_deadline_iso,
+            choose_deadline_iso,
+        )
+        return _digest(payload)
+
+    @gl.public.write
+    def approve_estate(self, estate_digest: str) -> None:
+        ref = _sha256_ref(estate_digest, "estate_digest")
+        key = self._sender() + "|" + ref
+        if self.chooser_approvals.get(key, False):
+            raise gl.vm.UserError("[EXPECTED] estate digest is already approved by chooser")
+        self.chooser_approvals[key] = True
+
+    @gl.public.write
+    def revoke_estate_approval(self, estate_digest: str) -> None:
+        ref = _sha256_ref(estate_digest, "estate_digest")
+        key = self._sender() + "|" + ref
+        if not self.chooser_approvals.get(key, False):
+            raise gl.vm.UserError("[EXPECTED] estate digest is not currently approved by chooser")
+        self.chooser_approvals[key] = False
+
+    @gl.public.view
+    def is_estate_approved(self, chooser: str, estate_digest: str) -> bool:
+        addr = _address(chooser, "chooser")
+        ref = _sha256_ref(estate_digest, "estate_digest")
+        return bool(self.chooser_approvals.get(addr + "|" + ref, False))
 
     @gl.public.write
     def open_case(
@@ -434,43 +605,55 @@ class SemanticCutAndChoose(gl.Contract):
         cut_deadline_iso: str,
         choose_deadline_iso: str,
     ) -> dict:
-        if len(self.case_ids) >= MAX_CASES:
-            raise gl.vm.UserError("[LIMIT] maximum cases reached")
-        if not isinstance(case_id, str) or not re.fullmatch(r"[A-Za-z0-9_-]{3,40}", case_id):
-            raise gl.vm.UserError("[EXPECTED] invalid case_id format")
+        divider_addr = self._sender()
+        payload = self._estate_payload(
+            case_id,
+            divider_addr,
+            chooser,
+            estate_title,
+            assets_json,
+            rules_json,
+            bond_units,
+            slash_bps,
+            cut_deadline_iso,
+            choose_deadline_iso,
+        )
         if case_id in self.cases:
             raise gl.vm.UserError("[EXPECTED] case_id already exists")
-        divider_addr = self._sender()
-        chooser_addr = _address(chooser, "chooser")
-        if divider_addr == chooser_addr:
-            raise gl.vm.UserError("[EXPECTED] divider and chooser must be distinct addresses")
-        title = _text(estate_title, "estate_title", MAX_TITLE, 5)
-        assets = _parse_assets(assets_json)
-        rules = _parse_rules(rules_json)
-        if type(bond_units) is bool or not isinstance(bond_units, int) or not 1 <= int(bond_units) <= MAX_BOND_UNITS:
-            raise gl.vm.UserError(f"[EXPECTED] bond_units must be 1..{MAX_BOND_UNITS}")
-        bond = int(bond_units)
-        if type(slash_bps) is bool or not isinstance(slash_bps, int) or not 1 <= int(slash_bps) <= MAX_SLASH_BPS:
-            raise gl.vm.UserError(f"[EXPECTED] slash_bps must be 1..{MAX_SLASH_BPS}")
-        bps = int(slash_bps)
-        cut_dl = _time_text(cut_deadline_iso, "cut_deadline_iso")
-        choose_dl = _time_text(choose_deadline_iso, "choose_deadline_iso")
-        if not (_now() < _time(cut_dl, "cut_deadline") < _time(choose_dl, "choose_deadline")):
-            raise gl.vm.UserError("[EXPECTED] deadlines must satisfy now < cut_deadline < choose_deadline")
 
+        now = _now()
+        cut_dt = _time(payload["cut_deadline_iso"], "cut_deadline")
+        choose_dt = _time(payload["choose_deadline_iso"], "choose_deadline")
+        if not (now < cut_dt < choose_dt):
+            raise gl.vm.UserError("[EXPECTED] deadlines must satisfy now < cut_deadline < choose_deadline")
+        if int((choose_dt - now).total_seconds()) > int(self.max_case_duration_seconds):
+            raise gl.vm.UserError("[EXPECTED] case duration exceeds max_case_duration_seconds")
+
+        estate_digest = _digest(payload)
+        approval_key = payload["chooser"] + "|" + estate_digest
+        if not self.chooser_approvals.get(approval_key, False):
+            raise gl.vm.UserError("[EXPECTED] chooser has not approved exact estate digest")
+
+        slot_index = self._allocate_active_slot(case_id, divider_addr, payload["chooser"])
+        self.chooser_approvals[approval_key] = False
+
+        bond = payload["bond_units"]
         record = {
             "case_id": case_id,
+            "estate_digest": estate_digest,
+            "active_slot_index": slot_index,
+            "slot_released": False,
             "divider": divider_addr,
-            "chooser": chooser_addr,
-            "estate_title": title,
-            "assets": assets,
-            "rules": rules,
+            "chooser": payload["chooser"],
+            "estate_title": payload["estate_title"],
+            "assets": payload["assets"],
+            "rules": payload["rules"],
             "bond_units": bond,
-            "slash_bps": bps,
+            "slash_bps": payload["slash_bps"],
             "max_attempts": MAX_ATTEMPTS,
-            "cut_deadline_iso": cut_dl,
-            "choose_deadline_iso": choose_dl,
-            "status": "AWAITING_CONFIRMATION",
+            "cut_deadline_iso": payload["cut_deadline_iso"],
+            "choose_deadline_iso": payload["choose_deadline_iso"],
+            "status": "OPEN",
             "attempts_used": 0,
             "current_partition": None,
             "audit_history": [],
@@ -482,21 +665,11 @@ class SemanticCutAndChoose(gl.Contract):
             "chooser_withdrawn": False,
         }
         self.cases[case_id] = _canonical(record)
-        self.case_ids.append(case_id)
+        self.total_case_count += u256(1)
         self.total_bonds_in += u256(bond)
+        self.outstanding_divider_liabilities += u256(bond)
+        self._assert_accounting_conserved()
         return record
-
-    @gl.public.write
-    def confirm_estate(self, case_id: str) -> None:
-        case = self._load_case(case_id)
-        if case["status"] != "AWAITING_CONFIRMATION":
-            raise gl.vm.UserError("[EXPECTED] case is not awaiting confirmation")
-        if self._sender() != case["chooser"]:
-            raise gl.vm.UserError("[EXPECTED] only chooser may confirm the estate")
-        if _now() >= _time(case["cut_deadline_iso"], "cut_deadline"):
-            raise gl.vm.UserError("[EXPECTED] cut deadline has passed")
-        case["status"] = "OPEN"
-        self.cases[case_id] = _canonical(case)
 
     @gl.public.write
     def propose_partition(self, case_id: str, bundle_a_json: str, bundle_b_json: str) -> dict:
@@ -651,18 +824,23 @@ class SemanticCutAndChoose(gl.Contract):
                 slash = case["divider_bond_remaining"]
             case["divider_bond_remaining"] -= slash
             case["chooser_slash_award"] += slash
+            self.outstanding_divider_liabilities -= u256(slash)
+            self.outstanding_chooser_liabilities += u256(slash)
             if case["attempts_used"] >= case["max_attempts"]:
                 case["status"] = "FAILED_SLASHED"
+                self._release_active_slot(case)
             else:
                 case["status"] = "OPEN"
         else:
             # UNCLEAR fails closed without slashing; choice NEVER unlocks.
             if case["attempts_used"] >= case["max_attempts"]:
                 case["status"] = "EXPIRED_UNRESOLVED"
+                self._release_active_slot(case)
             else:
                 case["status"] = "OPEN"
 
         self.cases[case_id] = _canonical(case)
+        self._assert_accounting_conserved()
         return verified
 
     def _assign_bundles(self, case: dict, chooser_pick: str, terminal_status: str) -> dict:
@@ -679,6 +857,7 @@ class SemanticCutAndChoose(gl.Contract):
         case["chosen_bundle"] = chooser_pick
         case["ownership"] = ownership
         case["status"] = terminal_status
+        self._release_active_slot(case)
         return ownership
 
     @gl.public.write
@@ -694,11 +873,13 @@ class SemanticCutAndChoose(gl.Contract):
             raise gl.vm.UserError("[EXPECTED] choice must be A or B")
         ownership = self._assign_bundles(case, choice, "SETTLED")
         self.cases[case_id] = _canonical(case)
+        self._assert_accounting_conserved()
         return {
             "case_id": case_id,
             "status": "SETTLED",
             "chosen_bundle": choice,
             "ownership": ownership,
+            "slot_released": case["slot_released"],
             "divider_bond_remaining": case["divider_bond_remaining"],
             "chooser_slash_award": case["chooser_slash_award"],
         }
@@ -712,11 +893,13 @@ class SemanticCutAndChoose(gl.Contract):
             raise gl.vm.UserError("[EXPECTED] choose deadline has not passed")
         ownership = self._assign_bundles(case, "A", "SETTLED_DEFAULT")
         self.cases[case_id] = _canonical(case)
+        self._assert_accounting_conserved()
         return {
             "case_id": case_id,
             "status": "SETTLED_DEFAULT",
             "chosen_bundle": "A",
             "ownership": ownership,
+            "slot_released": case["slot_released"],
             "divider_bond_remaining": case["divider_bond_remaining"],
             "chooser_slash_award": case["chooser_slash_award"],
         }
@@ -724,15 +907,18 @@ class SemanticCutAndChoose(gl.Contract):
     @gl.public.write
     def expire_case(self, case_id: str) -> dict:
         case = self._load_case(case_id)
-        if case["status"] not in ("AWAITING_CONFIRMATION", "OPEN", "PENDING_AUDIT"):
+        if case["status"] not in ("OPEN", "PENDING_AUDIT"):
             raise gl.vm.UserError("[EXPECTED] case cannot expire in current status")
         if _now() <= _time(case["cut_deadline_iso"], "cut_deadline"):
             raise gl.vm.UserError("[EXPECTED] cut deadline has not passed")
         case["status"] = "EXPIRED_UNRESOLVED"
+        self._release_active_slot(case)
         self.cases[case_id] = _canonical(case)
+        self._assert_accounting_conserved()
         return {
             "case_id": case_id,
             "status": "EXPIRED_UNRESOLVED",
+            "slot_released": case["slot_released"],
             "divider_bond_remaining": case["divider_bond_remaining"],
             "chooser_slash_award": case["chooser_slash_award"],
         }
@@ -748,15 +934,18 @@ class SemanticCutAndChoose(gl.Contract):
                 raise gl.vm.UserError("[EXPECTED] divider bond has already been withdrawn")
             amount = int(case["divider_bond_remaining"])
             case["divider_withdrawn"] = True
+            self.outstanding_divider_liabilities -= u256(amount)
         elif sender == case["chooser"]:
             if case["chooser_withdrawn"]:
                 raise gl.vm.UserError("[EXPECTED] chooser award has already been withdrawn")
             amount = int(case["chooser_slash_award"])
             case["chooser_withdrawn"] = True
+            self.outstanding_chooser_liabilities -= u256(amount)
         else:
             raise gl.vm.UserError("[EXPECTED] only divider or chooser may withdraw")
         self.cases[case_id] = _canonical(case)
         self.total_paid_out += u256(amount)
+        self._assert_accounting_conserved()
         return u256(amount)
 
     @gl.public.view
@@ -769,6 +958,7 @@ class SemanticCutAndChoose(gl.Contract):
         return {
             "case_id": case_id,
             "status": case["status"],
+            "slot_released": case["slot_released"],
             "chosen_bundle": case["chosen_bundle"],
             "ownership": case["ownership"],
         }
@@ -778,33 +968,46 @@ class SemanticCutAndChoose(gl.Contract):
         return self._load_case(case_id)["audit_history"]
 
     @gl.public.view
-    def list_cases(self) -> list:
-        return list(self.case_ids)
+    def list_active_cases(self) -> list:
+        cap = int(self.max_active_cases)
+        active = []
+        for idx in range(cap):
+            cid = self.active_slots.get(u256(idx), "")
+            if cid != "":
+                active.append(cid)
+        active.sort()
+        return active
+
+    @gl.public.view
+    def get_active_count_for(self, account: str) -> int:
+        addr = _address(account, "account")
+        return int(self.active_count_by_address.get(addr, u256(0)))
 
     @gl.public.view
     def get_accounting(self) -> dict:
         bonds_in = int(self.total_bonds_in)
         paid_out = int(self.total_paid_out)
-        held = bonds_in - paid_out
-        computed_in = 0
-        computed_held = 0
-        for cid in self.case_ids:
-            c = json.loads(self.cases[cid])
-            computed_in += int(c["bond_units"])
-            if not c["divider_withdrawn"]:
-                computed_held += int(c["divider_bond_remaining"])
-            if not c["chooser_withdrawn"]:
-                computed_held += int(c["chooser_slash_award"])
+        derived_held = bonds_in - paid_out
+        div_liab = int(self.outstanding_divider_liabilities)
+        cho_liab = int(self.outstanding_chooser_liabilities)
+        tracked_liab = div_liab + cho_liab
         return {
             "synthetic_units_only": True,
-            "case_count": len(self.case_ids),
+            "max_active_cases": int(self.max_active_cases),
+            "max_active_per_address": int(self.max_active_per_address),
+            "max_case_duration_seconds": int(self.max_case_duration_seconds),
+            "active_case_count": int(self.active_case_count),
+            "total_case_count": int(self.total_case_count),
+            "reclaimed_case_count": int(self.reclaimed_case_count),
             "total_bonds_in": bonds_in,
             "total_paid_out": paid_out,
-            "total_held": held,
+            "total_held": derived_held,
+            "outstanding_divider_liabilities": div_liab,
+            "outstanding_chooser_liabilities": cho_liab,
+            "outstanding_bond_liabilities": tracked_liab,
             "conserved": (
-                held >= 0
-                and bonds_in == computed_in
-                and held == computed_held
-                and bonds_in == paid_out + held
+                derived_held >= 0
+                and tracked_liab == derived_held
+                and bonds_in == paid_out + tracked_liab
             ),
         }

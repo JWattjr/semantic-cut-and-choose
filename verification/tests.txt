@@ -4,21 +4,19 @@ rootdir: C:\Users\User\Desktop\IC phase 2\semantic-cut-and-choose
 configfile: pytest.ini
 testpaths: tests
 plugins: genlayer-test-0.30.0rc2
-collecting ... collected 14 items
+collecting ... collected 12 items
 
-tests/test_cut_and_choose.py::test_poisoned_cut_slashed_then_clean_cut_settled_with_disjoint_ownership PASSED [  7%]
-tests/test_cut_and_choose.py::test_double_violation_closes_failed_slashed PASSED [ 14%]
-tests/test_cut_and_choose.py::test_unclear_fails_closed_without_slash_and_blocks_choice PASSED [ 21%]
-tests/test_cut_and_choose.py::test_anti_stalling_default_assign_after_choose_deadline PASSED [ 28%]
-tests/test_cut_and_choose.py::test_adversarial_leader_forged_fields_rejected_by_validator PASSED [ 35%]
-tests/test_cut_and_choose.py::test_evidence_failures_force_unclear_fail_closed[non_200-override0-HTTP_NON_200] PASSED [ 42%]
-tests/test_cut_and_choose.py::test_evidence_failures_force_unclear_fail_closed[empty-override1-EMPTY_BODY] PASSED [ 50%]
-tests/test_cut_and_choose.py::test_evidence_failures_force_unclear_fail_closed[whitespace-override2-WHITESPACE_ONLY] PASSED [ 57%]
-tests/test_cut_and_choose.py::test_evidence_failures_force_unclear_fail_closed[oversized-override3-OVERSIZED] PASSED [ 64%]
-tests/test_cut_and_choose.py::test_evidence_failures_force_unclear_fail_closed[invalid_utf8-override4-INVALID_UTF8] PASSED [ 71%]
-tests/test_cut_and_choose.py::test_evidence_failures_force_unclear_fail_closed[digest_mismatch-override5-DIGEST_MISMATCH] PASSED [ 78%]
-tests/test_cut_and_choose.py::test_malformed_llm_outputs_rejected_without_state_change PASSED [ 85%]
-tests/test_cut_and_choose.py::test_role_and_partition_guards PASSED      [ 92%]
-tests/test_cut_and_choose.py::test_chooser_picks_bundle_b_and_unconfirmed_case_expires PASSED [100%]
+tests/test_cut_and_choose.py::test_unilateral_proposal_tamper_revoke_and_replay_consume_zero_capacity PASSED [  8%]
+tests/test_cut_and_choose.py::test_multi_pair_capacity_saturation_permissionless_reclaim_reuse_and_delayed_withdrawals PASSED [ 16%]
+tests/test_cut_and_choose.py::test_double_violation_closes_failed_slashed_and_releases_slot PASSED [ 25%]
+tests/test_cut_and_choose.py::test_unclear_fails_closed_without_slash_and_blocks_choice PASSED [ 33%]
+tests/test_cut_and_choose.py::test_adversarial_leader_forged_fields_rejected_by_validator PASSED [ 41%]
+tests/test_cut_and_choose.py::test_evidence_failures_force_unclear_fail_closed[non_200-override0-HTTP_NON_200] PASSED [ 50%]
+tests/test_cut_and_choose.py::test_evidence_failures_force_unclear_fail_closed[empty-override1-EMPTY_BODY] PASSED [ 58%]
+tests/test_cut_and_choose.py::test_evidence_failures_force_unclear_fail_closed[whitespace-override2-WHITESPACE_ONLY] PASSED [ 66%]
+tests/test_cut_and_choose.py::test_evidence_failures_force_unclear_fail_closed[oversized-override3-OVERSIZED] PASSED [ 75%]
+tests/test_cut_and_choose.py::test_evidence_failures_force_unclear_fail_closed[invalid_utf8-override4-INVALID_UTF8] PASSED [ 83%]
+tests/test_cut_and_choose.py::test_evidence_failures_force_unclear_fail_closed[digest_mismatch-override5-DIGEST_MISMATCH] PASSED [ 91%]
+tests/test_cut_and_choose.py::test_malformed_llm_outputs_and_role_partition_guards_and_bundle_b PASSED [100%]
 
-============================= 14 passed in 2.66s ==============================
+============================= 12 passed in 2.23s ==============================
